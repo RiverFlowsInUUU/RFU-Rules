@@ -18,7 +18,7 @@ jinx 上游自 `3.2.4` 起改为加密发布（`new-rules/*.enc`，需接收方 
 
 | 项 | 值 |
 |---|---|
-| 取用时间（UTC） | `2026-11-08T22:34:01+00:00` |
+| 取用时间（UTC） | `2026-11-15T23:13:15+00:00` |
 | Jinx 明文通道锚点 | `VME98/jinx-rules@c85751d`（对应版本见 `jinx-3.2.3/version.json`） |
 | 源文件数 | 12 |
 
@@ -31,11 +31,11 @@ jinx 上游自 `3.2.4` 起改为加密发布（`new-rules/*.enc`，需接收方 
 | jinx-3.2.3 | `whitelist.txt` | 5244 | 283 | `6d13c59c5bb8` | 上游白名单（精确语义） |
 | jinx-3.2.3 | `whitelist_wildcard.txt` | 661 | 41 | `4b7c55399782` | 上游白名单通配 |
 | jinx-3.2.3 | `version.json` | 898 | 30 | `d9c20f057a4c` | 上游版本自述 |
-| 217heidai | `adblocksurgelite.list` | 120163 | 5738 | `56d43d26f2ed` | 16 源聚合后 ∩ china.txt 的 lite 档（DOMAIN-SET 格式） |
-| 217heidai | `china.txt` | 166901 | 9314 | `f225f1338e60` | 中国域名清单（判定「中国生态」的基准） |
-| cn | `AdGuard_Chinese_filter.txt` | 735317 | 21202 | `9637594d9ae3` | AdGuard 官方中文过滤器 |
-| cn | `AWAvenue_Ads_Rule.txt` | 23470 | 984 | `fdf930d67659` | 秋风广告规则 |
-| cn | `jiekouAD.txt` | 129213 | 5379 | `928110a951fc` | 接口广告源（灰产长尾多，靠准入规则滤） |
+| 217heidai | `adblocksurgelite.list` | 127436 | 5995 | `bc270c5a9a7d` | 16 源聚合后 ∩ china.txt 的 lite 档（DOMAIN-SET 格式） |
+| 217heidai | `china.txt` | 174372 | 9589 | `615c6c167008` | 中国域名清单（判定「中国生态」的基准） |
+| cn | `AdGuard_Chinese_filter.txt` | 736925 | 21280 | `603c458f93ab` | AdGuard 官方中文过滤器 |
+| cn | `AWAvenue_Ads_Rule.txt` | 23436 | 979 | `e73efc95b5e5` | 秋风广告规则 |
+| cn | `jiekouAD.txt` | 129281 | 5381 | `dd8a242036e5` | 接口广告源（灰产长尾多，靠准入规则滤） |
 | cn | `CJX_Annoyance_List.txt` | 57229 | 1840 | `f5afcf694eb6` | CJX 中文骚扰+广告 |
 | cn | `xinggsf_mv.txt` | 6533 | 160 | `1165b91dd489` | xinggsf（优酷等） |
 
