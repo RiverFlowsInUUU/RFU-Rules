@@ -2,7 +2,7 @@
 # 生成: 由 skill/scripts/build_ai.py 从 ai_sources/ 的 10 份上游快照归并重建
 #   上游快照随 update.yml 周更刷新；归并器的人工裁定随每次重建恒定生效。
 # 生成脚本: skill/scripts/build_ai.py（源目录: ai_sources/）
-# 合计: 324 条规则 —— 本行为条数唯一真源（自动统计，勿手抄到别处）
+# 合计: 327 条规则 —— 本行为条数唯一真源（自动统计，勿手抄到别处）
 #
 # ============ 上游来源详细信息 ============
 #
@@ -80,30 +80,20 @@
 DOMAIN-SUFFIX,googleusercontent.com
 
 # ==== 01 Google/Gemini 系 ====
-DOMAIN,aiplatform.eu.rep.googleapis.com
-DOMAIN,aiplatform.googleapis.com
-DOMAIN,aiplatform.mtls.googleapis.com
-DOMAIN,aiplatform.us.rep.googleapis.com
 DOMAIN,appcatalyst.pa.googleapis.com
-DOMAIN,businessaicode.eu.rep.googleapis.com
-DOMAIN,businessaicode.googleapis.com
-DOMAIN,businessaicode.mtls.googleapis.com
-DOMAIN,businessaicode.us.rep.googleapis.com
-DOMAIN,daily-cloudcode-pa.sandbox.googleapis.com
-DOMAIN,discoveryengine.googleapis.com
-DOMAIN,discoveryengine.mtls.googleapis.com
-DOMAIN,eu-discoveryengine.googleapis.com
-DOMAIN,eu-discoveryengine.mtls.googleapis.com
+DOMAIN,generativelanguage.mtls.googleapis.com
 DOMAIN,jules.googleapis.com
 DOMAIN,oauth2.googleapis.com
 DOMAIN,oauthaccountmanager.googleapis.com
 DOMAIN,play.googleapis.com
-DOMAIN,us-discoveryengine.googleapis.com
-DOMAIN,us-discoveryengine.mtls.googleapis.com
 DOMAIN-KEYWORD,-pa.googleapis.com
 DOMAIN-SUFFIX,ai.google.dev
 DOMAIN-SUFFIX,aicode.googleapis.com
 DOMAIN-SUFFIX,aida.googleapis.com
+DOMAIN-SUFFIX,aiplatform.eu.rep.googleapis.com
+DOMAIN-SUFFIX,aiplatform.googleapis.com
+DOMAIN-SUFFIX,aiplatform.mtls.googleapis.com
+DOMAIN-SUFFIX,aiplatform.us.rep.googleapis.com
 DOMAIN-SUFFIX,aisandbox-pa.googleapis.com
 DOMAIN-SUFFIX,aistudio.google.com
 DOMAIN-SUFFIX,alkalicore-pa.clients6.google.com
@@ -118,6 +108,10 @@ DOMAIN-SUFFIX,appsgenaiserver-pa.clients.google.com
 DOMAIN-SUFFIX,appsgenaiserver-pa.clients6.google.com
 DOMAIN-SUFFIX,appsgenaiserver-pa.googleapis.com
 DOMAIN-SUFFIX,bard.google.com
+DOMAIN-SUFFIX,businessaicode.eu.rep.googleapis.com
+DOMAIN-SUFFIX,businessaicode.googleapis.com
+DOMAIN-SUFFIX,businessaicode.mtls.googleapis.com
+DOMAIN-SUFFIX,businessaicode.us.rep.googleapis.com
 DOMAIN-SUFFIX,clients4.google.com
 DOMAIN-SUFFIX,clients6.google.com
 DOMAIN-SUFFIX,cloudaicompanion.googleapis.com
@@ -125,9 +119,14 @@ DOMAIN-SUFFIX,cloudcode-pa.googleapis.com
 DOMAIN-SUFFIX,colab.google.com
 DOMAIN-SUFFIX,colab.research.google.com
 DOMAIN-SUFFIX,daily-cloudcode-pa.googleapis.com
+DOMAIN-SUFFIX,daily-cloudcode-pa.sandbox.googleapis.com
 DOMAIN-SUFFIX,deepmind.com
 DOMAIN-SUFFIX,deepmind.google
 DOMAIN-SUFFIX,developerprofiles.google.com
+DOMAIN-SUFFIX,discoveryengine.googleapis.com
+DOMAIN-SUFFIX,discoveryengine.mtls.googleapis.com
+DOMAIN-SUFFIX,eu-discoveryengine.googleapis.com
+DOMAIN-SUFFIX,eu-discoveryengine.mtls.googleapis.com
 DOMAIN-SUFFIX,flow.google
 DOMAIN-SUFFIX,flow.google.com
 DOMAIN-SUFFIX,geller-pa.googleapis.com
@@ -158,6 +157,8 @@ DOMAIN-SUFFIX,opal.withgoogle.com
 DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
 DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com
 DOMAIN-SUFFIX,stitch.withgoogle.com
+DOMAIN-SUFFIX,us-discoveryengine.googleapis.com
+DOMAIN-SUFFIX,us-discoveryengine.mtls.googleapis.com
 DOMAIN-SUFFIX,webchannel-alkalimakersuite-pa.clients6.google.com
 URL-REGEX,https://www\.google\.com/.*continue=https://gemini\.google\.com.+
 
@@ -319,6 +320,7 @@ DOMAIN,production.museai.com
 DOMAIN,setup.workos.com
 DOMAIN,trae-api-sg.mchost.guru
 DOMAIN,trae-api-us.mchost.guru
+DOMAIN-KEYWORD,antigravity
 DOMAIN-KEYWORD,colab
 DOMAIN-KEYWORD,developerprofiles
 DOMAIN-KEYWORD,generativelanguage
@@ -354,6 +356,7 @@ DOMAIN-SUFFIX,dreamgen.com
 DOMAIN-SUFFIX,duck.ai
 DOMAIN-SUFFIX,elevenlabs.com
 DOMAIN-SUFFIX,elevenlabs.io
+DOMAIN-SUFFIX,elevenlabsusercontent.com
 DOMAIN-SUFFIX,facebook.com
 DOMAIN-SUFFIX,fbcdn.net
 DOMAIN-SUFFIX,g.ai

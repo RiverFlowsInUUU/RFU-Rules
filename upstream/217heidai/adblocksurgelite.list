@@ -10,8 +10,8 @@
 #!system=iOS, iPadOS
 #!system_version=
 #!loon_version=
-#!date=2026/11/16 04:55:46
-#!support=5995
+#!date=2026/11/23 00:05:18
+#!support=6016
 #!proxy-select=REJECT
 #
 .kwflvcdn.000dn.com
@@ -20,9 +20,11 @@
 .o.027eat.com
 .036e.cn
 .0471fcw.com
+.0512pifa.com.cn
 .0575bbs.com
 .0597kk.com
 .087tqb.cn
+.0898fang.cn
 .0dy3evz6x.com
 .0otmh22aj2.com
 .0wk6gdkg8r.com
@@ -156,6 +158,7 @@
 .301848.com
 .d1.3158.cn
 .www.31d.net
+.325497.cn
 .mg.32r.com
 .345ddz.com
 .34dcvgw197.com
@@ -343,7 +346,6 @@
 .6iiz8ni96v.com
 .6jtqdplfz7.com
 .6knlhnjfv.com
-.6pctuhriw.com
 .6v4.work
 .6v6.work
 .trail.71baomu.com
@@ -363,11 +365,13 @@
 .7s7bvoungt.com
 .7s8z7w24u.com
 .cp.7y7.com
+.80vn.cn
 .m1.81312.com
 .8181zx.com
 .81bkkx81zd.com
 .866.com
 .88362zubo95838.com
+.888wg.cn
 .88la.la
 .8k69vb6421.com
 .8le8le.com
@@ -383,6 +387,7 @@
 .9377os.com
 .93ta.cn
 .93txjw4rt2.com
+.ads.cdn.951dns.com
 .ads.95516.com
 .analytics.95516.com
 .1.95ye.com
@@ -426,6 +431,7 @@
 .swebanalytics.acs.org
 .ad-plus.cn
 .ad-scope.com.cn
+.ad688.com
 .ad7.com
 .adanxing.com
 .adcome.cn
@@ -477,6 +483,7 @@
 .ads.adyoung.cn
 .adyun.com
 .adzp.cn
+.aegt.com.cn
 .af1tsjdta.com
 .analytics.afirstsoft.cn
 .app.aflink.com
@@ -505,6 +512,7 @@
 .statscollector-2-oversea.agora.io
 .webcollector-rtm.agora.io
 .log-collector-fr3.agoralab.co
+.ahui123.cn
 .ai-kit.cn
 .brc.aigrammar.net
 .brc2.aigrammar.net
@@ -523,6 +531,7 @@
 .lcd.aivote.com
 .aiwanma99.com
 .aiwei365.net
+.aiya1688.cn
 .dmm.aizhan.com
 .aizipai.cn
 .ajiang.net
@@ -686,10 +695,12 @@
 .aoqinglv.cn
 .wxhawk.aoscdn.com
 .log-pub-hk.aoshitang.com
+.aosldz.com
 .apdfmhp.cn
 .analytics.api.myqnapcloud.cn
 .qcenter-metrics-device.api.myqnapcloud.cn
 .adx.apicgate.com
+.sg-fp.apitd.net
 .us-behavior.apitd.net
 .apkevery.com
 .r.apkpure.net
@@ -701,6 +712,7 @@
 .mobile.appchina.com
 .appdriver.cn
 .feedbackws.fe.apple-dns.cn
+.metrics.fe.apple-dns.cn
 .experiments.apple.com
 .iadcontent.apple.com
 .iadsdk.apple.com
@@ -737,6 +749,7 @@
 .ftwo-receiver.autohome.com.cn
 .idm.api.autohome.com.cn
 .pcd.autohome.com.cn
+.pcmx.autohome.com.cn
 .push.app.autohome.com.cn
 .pvx.autohome.com.cn
 .rd.autohome.com.cn
@@ -920,7 +933,6 @@
 .ad.baihemob.com
 .pic.baihuawen.cn
 .baihuwang.com
-.sentry.baijia.com
 .baixing.com
 .bd-s.baixing.net
 .script-bd.baixing.net
@@ -932,6 +944,7 @@
 .q.baminw.com.cn
 .log.banjixiaoguanjia.com
 .sentry.banjixiaoguanjia.com
+.banmamedia.com
 .midinfo.baofeng.com
 .ploy.baofeng.net
 .a.baomihua.com
@@ -976,7 +989,6 @@
 .ad1.beareyes.com.cn
 .smetrics.beatsbydre.com
 .smetrics.beatsbydre.com.cn
-.becksondergaardstore.shop
 .beizi.biz
 .smetrics.benefitcosmetics.com.cn
 .bengbeng.com
@@ -997,6 +1009,7 @@
 .yyapp-mlog.bigda.com
 .ad.bignox.com
 .go.bigo.tv
+.bigtopescorts.cn
 .bigwww.com
 .bihaipack.com
 .dataflow.biliapi.com
@@ -1022,9 +1035,7 @@
 .bjmantis.net
 .bjvvqu.cn
 .file.blackint3.com
-.blacktridents.shop
 .adimage.blm.net
-.blooziewear.shop
 .gg.blueidea.com
 .fpbbdx2.bmcx.com
 .bncqucpia.com
@@ -1047,7 +1058,6 @@
 .xww.bucea.edu.cn
 .burnercombustion.org.cn
 .buyalwansolar.shop
-.buynaturium.shop
 .bvmlt.top
 .ad.bwton.com
 .adimage.bwton.com
@@ -1164,12 +1174,15 @@
 .beacon.cdnpure.com
 .report.cdnpure.com
 .t3.cdnpure.com
+.cdshusen.cn
 .cdu.cc
+.cdxyb.cn
 .ads.cecb2b.com
 .log.cece.com
 .tvuser-ch.cedock.com
 .www.cellphonelocation.net
 .stats.centbrowser.cn
+.ceremony79.com
 .cgigc.com.cn
 .chabeihu.hl.cn
 .ads.adagent.chacha.com
@@ -1221,6 +1234,7 @@
 .y66xvgo5i.chuimg.com
 .bugly.chujingapp.com
 .hpplay.cdn.cibn.cc
+.adx.op.cp18.ott.cibntv.net
 .pl.cp31.ott.cibntv.net
 .valf.atm.cp31.ott.cibntv.net
 .vali-g1.cp31.ott.cibntv.net
@@ -1264,6 +1278,7 @@
 .ad-api.cnblogs.com
 .analytics.cnblogs.com
 .adm.cloud.cnfol.com
+.cnhualing.com
 .rf.cnlongshou.com
 .hmjs.cnmo-img.com.cn
 .webcert.cnmstl.net
@@ -1294,11 +1309,10 @@
 .smartcard.apps.coloros.com
 .iadsdk.apple.com.akadns.net
 .wangsu-smetrics.redhat.com.edgekey.net
+.comedang.cn
 .trk.compair.com.cn
-.compose99.com
 .strack.concur.cn
 .track.concur.cn
-.considerice.com
 .cu-cn-north00001.gala.convection.cn
 .cu-cn-north00002.gala.convection.cn
 .conversefemmes.fr
@@ -1342,7 +1356,6 @@
 .crasheye.cn
 .crashlyticsreports-pa.googleapis.com
 .crf999.cn
-.crgshop.shop
 .crobotb.com
 .metrics-cloud-gaming.crtrcloud.com
 .crustbikesco.shop
@@ -1507,7 +1520,6 @@
 .metrics1-data-hicloud-com.gere.dbankedge.cn
 .metrics1-drcn-dt-dbankcloud-cn.gere.dbankedge.cn
 .adx-dre-op-hicloud-com-dre.appacc.dbankedge.net
-.dbco.cn
 .engine.dcad01.com
 .xcx.dcad01.com
 .ddapp.cn
@@ -1531,6 +1543,7 @@
 .d1.dhgate.com
 .sentry.dhgate.com
 .sgtm.dhgate.com
+.dialogue32.com
 .diannaodian.com
 .catfront.dianping.com
 .dianru.com
@@ -1610,6 +1623,7 @@
 .ap.dongqiudi.com
 .sensors-log.dongqiudi.com
 .stat.dongqiudi.com
+.adscfg.donlgx.net
 .dopa.com
 .dope-snow.com
 .monitor-web.dotfashion.cn
@@ -1644,7 +1658,6 @@
 .stun.douyucdn.cn
 .stun1.douyucdn.cn
 .dotcounter.douyutv.com
-.download-sougou.com.cn
 .bigdata.downza.com
 .dpjzzgw.cn
 .drdwy.com
@@ -1672,10 +1685,8 @@
 .market.duowan.com
 .other.v.duowan.com
 .playstats.v.duowan.com
-.sentry-eden.sysop.duowan.com
 .stats.v.duowan.com
 .vupload.duowan.com
-.sentry.duozhuayu.net
 .analytics-api.dvdfab.cn
 .servo-report.dvdfab.cn
 .dvtednm.cn
@@ -1697,6 +1708,7 @@
 .dz6xqe19d2.com
 .dl.dzqzd.com
 .api.e-toys.cn
+.e810.cn
 .track.easeus.com
 .easou.com
 .mini.eastday.com
@@ -1713,12 +1725,10 @@
 .easyliao.com
 .easyrecoverychina.com
 .easytomessage.com
-.eatuo.com
 .eazypark.asia
 .eblnzoq.cn
 .jb.ecar168.cn
 .log9-normal-c-useast1a.tiktokv.com.ecdnx.com
-.ecoworthytech.shop
 .edgeone.app
 .dhlpolska.edgeone.cool
 .faktura-nzbdcddw.edgeone.cool
@@ -1758,6 +1768,7 @@
 .js.entm.top
 .eoyqzzk.cn
 .epaes.com.cn
+.eqlidke.cn
 .eraaoec.cn
 .m.ercos.cn
 .ethan.wang
@@ -1773,6 +1784,7 @@
 .exrwl.com
 .log-operate-1.eye4.cn
 .veepai-device-log.eye4.cn
+.eyewand.cn
 .eyp7uowejx.com
 .analytics.f2b211.com
 .f8ejqxp.cn
@@ -1830,6 +1842,7 @@
 .fileh.xyz
 .filei.top
 .fileshider.com
+.findbigname.cn
 .analytics-log.finder.co.kr
 .i-insurance.finzfin.com
 .finzy1-explicabo16.sbs
@@ -1853,7 +1866,6 @@
 .cfgc.flysleep.cn
 .log-auth.flysleep.cn
 .upc.flysleep.cn
-.flyye.cn
 .adv-sv-show.focus.cn
 .adv-sv-stat.focus.cn
 .bdu.focus.cn
@@ -1936,12 +1948,12 @@
 .ganjituiguang.ganji.com
 .sta.ganji.com
 .tralog.ganji.com
+.static.gaomaer.cn
 .gaoshouyou.com
 .images8.gaotie.cn
 .gardenmarkets.shop
 .trk.gardnerdenver.com.cn
 .gcbflvx.cn
-.statistics.gd.gov.cn
 .gdtimg.com
 .gdtqq.cn
 .log.geetest.com
@@ -1959,7 +1971,6 @@
 .getui.net
 .biz.gexing.com
 .ggmm777.com
-.ggo10150lq.com
 .ghsnhjk.cn
 .gi.cn
 .beacon-ad.ztgame.com.giantcdn.com
@@ -1982,7 +1993,6 @@
 .zt.gifshow.com
 .giocdn.com
 .stats.gioneemobile.net
-.sentry.gitcode.com
 .tracker.gitee.com
 .auth.api.gitv.tv
 .doh.ptqy.gitv.tv
@@ -1996,6 +2006,7 @@
 .sdk.ptqy.gitv.tv
 .static.ptqy.gitv.tv
 .time.video.ptqy.gitv.tv
+.gjctwh.cn
 .50m.gkcyc.com
 .gl0r6d2uyy.com
 .glassybabyofficial.shop
@@ -2077,6 +2088,7 @@
 .gridsumdissector.com
 .countly.growatt.com
 .growingio.com
+.sentry.grtcloud.net
 .event-log-api-data-platform-data-lake-prod.gryphline.com
 .eventlog.gryphline.com
 .native-log-collect.gryphline.com
@@ -2114,6 +2126,7 @@
 .res.gwifi.com.cn
 .gwmrb.cn
 .gwrpceo.cn
+.gxdowell.cn
 .gxgbvmg.cn
 .gxhzv.cn
 .gxtvu.com.cn
@@ -2123,6 +2136,7 @@
 .gzpinda.com
 .gzqvd.cn
 .gzzkjdam.cn
+.h3806.cn
 .h45pmx1.cn
 .bm.h576.com
 .h57vpulpu.com
@@ -2153,6 +2167,7 @@
 .hbzhenquan.cn
 .hcbmq.cn
 .hczzw.com
+.hdtnet.cn
 .hechaocheng.cn
 .heheshield.com
 .heima8.com
@@ -2202,7 +2217,6 @@
 .dcintl.push.heytapmobi.com
 .device-ups.push.heytapmobi.com
 .dragate-cn.dc.heytapmobi.com
-.dragate-in.dc.heytapmobi.com
 .dragate-sg.dc.heytapmobi.com
 .epoch-id.cdo.heytapmobi.com
 .httpdns.ocloud.heytapmobi.com
@@ -2239,6 +2253,7 @@
 .ums-telemetry-cn.heytapmobi.com
 .ums-telemetry-eu-par.heytapmobi.com
 .ums-telemetry-india.heytapmobi.com
+.ums-telemetry-india-hea-cadab.in-s01.cngw.heytapmobi.com
 .ums-telemetry-sgp.heytapmobi.com
 .userprofile.push.heytapmobi.com
 .virusinfo-cloudscan-cn.heytapmobi.com
@@ -2289,10 +2304,6 @@
 .tracking-data-drru.platform.hihonorcloud.com
 .tracking-data.platform.hihonorcloud.com
 .hiido.com
-.hilocore.shop
-.hilolane.shop
-.hilomove.shop
-.hilovibe.shop
 .analytics.shop.hisense.com
 .ad-cmp.hismarttv.com
 .ad-download.hismarttv.com
@@ -2341,14 +2352,12 @@
 .hkkeafj.cn
 .metrics.hktdc.com
 .live-api.hktvmall.com
-.hlsprt.shop
 .hlstlyy.com
 .hly.com
 .ad.new.oe.hmgreat.com
 .hnltcw.com
 .online.hnoexpo.com
 .hnol.net
-.hochzeitsdekorationen.shop
 .metrics.hollisterco.cn
 .smetrics.hollisterco.cn
 .log.homestyler.com
@@ -2423,6 +2432,7 @@
 .hwa.his.huawei.com
 .sg.nebula-collector.huawei.com
 .httpdns.huaweicloud.com
+.repo.huaweicloud.com
 .uba.huaweicloud.com
 .inner-hw.huazirc.com
 .hubcloud.com.cn
@@ -2433,7 +2443,6 @@
 .u8.hujiang.com
 .log.hunantv.com
 .log.v2.hunantv.com
-.hungfei.com
 .huoche.com.cn
 .huoying666.com
 .collect.hupu.com
@@ -2456,12 +2465,12 @@
 .va.huya.com
 .ylog.huya.com
 .trackingprd.hwwt8.com
+.hxgirl.cn
 .xuexi.hydcd.com
 .zuowen.hydcd.com
 .hypers.com
 .hypers.com.cn
 .hytzp.cn
-.hzqyzs.com
 .api.hzsanjiaomao.com
 .sdk.hzsanjiaomao.com
 .adashx.ut.hzshudian.com
@@ -2484,6 +2493,7 @@
 .report2.iciba.com
 .ads.icloseli.cn
 .id6.me
+.idd1.com
 .idubwz.cn
 .rc.ie13.com
 .myeca.ieasyclick.net
@@ -2510,7 +2520,6 @@
 .y3.ifengimg.com
 .log.iflytek.com
 .logconf.iflytek.com
-.log.igamecj.com
 .entree.igetget.com
 .piccdn.igetget.com
 .seeder.igetget.com
@@ -2562,6 +2571,7 @@
 .inping.com
 .api-data-collection.insta360.cn
 .sentry-sg.insta360.com
+.institution2.com
 .instreet.cn
 .cane.intel.cn
 .dogo.intel.cn
@@ -2577,6 +2587,7 @@
 .iplogger.cn
 .ibd-as-api.iq.com
 .act.vip.iqiyi.com
+.api-yuedu.iqiyi.com
 .apisgame.iqiyi.com
 .c.uaa.iqiyi.com
 .cards-css.iqiyi.com
@@ -2622,6 +2633,7 @@
 .rabc1.iteye.com
 .stat.iteye.com
 .display.itmemo.cn
+.itra.cn
 .ad.itrwzs.cn
 .ityangstudy.cn
 .ivqtrjt.cn
@@ -2689,6 +2701,7 @@
 .jhzfwl.cn
 .wj.jiancai365.cn
 .acc.jiangsujiaxue.com
+.1.jiangzheba.com
 .ahm.jiankang123.net
 .jiankongbao.com
 .tr.jianshu.com
@@ -2914,7 +2927,6 @@
 .log.accessflux.com.w.kunlungr.com
 .log3-normal-c-alisg.tiktokv.com.w.kunlunsl.com
 .log3-normal-c-useast1a.tiktokv.com.w.kunlunsl.com
-.web-sentry.kurogame.com
 .web-sentry.kurogame.net
 .qcloud-sg-datareceiver.kurogame.xyz
 .adsrv.kurogames.com
@@ -2984,6 +2996,7 @@
 .banana.le.com
 .cherry.le.com
 .stat.le.com
+.ld-analytics.leadongcdn.com
 .ledger-nano.com
 .ledger.net.cn
 .ads-api-o.api.leiniao.com
@@ -3063,12 +3076,12 @@
 .lnhsjob.com
 .lnk0.com
 .lnk8.cn
-.lnme1q1qa.com
 .plausible.lobehub-inc.cn
 .lockview.cn
 .deeplink.locokids.cn
 .lodipq3zb.com
 .ad.lofter.com
+.logagent-rum-292398709.cn-north-1.elb.amazonaws.com.cn
 .webanalytics.logitech.com.cn
 .webtarget.logitech.com.cn
 .webanalytics.logitechg.com.cn
@@ -3077,7 +3090,6 @@
 .logoshejishi.com
 .lomark.cn
 .looyu.com
-.lovemoglichinderlade.shop
 .game.loveota.com
 .sdk.loveota.net
 .lpmzt.cn
@@ -3096,10 +3108,8 @@
 .analytics.ly200.com
 .lycjsix.cn
 .lydownload.net
-.lyjq9gwob.com
 .lyszsz.cn
 .a.lz13.cn
-.m3cqjc3og6.com
 .m43ocq1uoj.com
 .analytics.m5stack.com
 .xc.macd.cn
@@ -3147,7 +3157,6 @@
 .corp.meitu.com
 .gg.meitu.com
 .message.meitu.com
-.sentry-26.meitu.com
 .tuiguang.meitu.com
 .xiuxiu.android.dl.meitu.com
 .adgame.waimai.meituan.com
@@ -3304,6 +3313,7 @@
 .api.calendar.intl.miui.com
 .api.collect.data.intl.miui.com
 .api.competition.intl.miui.com
+.api.game.intl.miui.com
 .api.launcher.intl.miui.com
 .api.mintbrs.intl.miui.com
 .api.newsfeed.intl.miui.com
@@ -3388,6 +3398,7 @@
 .ads.morefreegame.com
 .motuopj.cn
 .elq.mouser.cn
+.mpp9h.cn
 .srtb.msn.cn
 .livewebbs2pcdn.msstatic.com
 .pp-cdnfile1pcdn.msstatic.com
@@ -3410,7 +3421,6 @@
 .adcs-ap.myappsget.com
 .adcs-ue.myappsget.com
 .mycleanmymac.com
-.mygabor.shop
 .ceshi127722.obs.cn-north-4.myhuaweicloud.com
 .hmdev.obs.cn-east-2.myhuaweicloud.com
 .nsp-logservice-hiview-p05-dra.obs.ap-southeast-3.myhuaweicloud.com
@@ -3453,7 +3463,6 @@
 .datarangers-event.myrightone.com
 .analytics.myshoptago.com
 .mytrumerholz.shop
-.myvitaminversand.shop
 .ggs.myzaker.com
 .aries.mzres.com
 .mzwzo.cn
@@ -3468,6 +3477,7 @@
 .sdk.stat.foreign.nearme.com.cn
 .stat.browser.nearme.com.cn
 .storedl4f.nearme.com.cn
+.nejmqianyan.cn
 .tracking.nesox.com
 .sea.net.edu.cn
 .ad-tj-gorgon.ntes53.netease.com
@@ -3517,7 +3527,6 @@
 .nrjzkj.cn
 .nryqr.cn
 .www6.ns1.name
-.stat1-mlycdn.bmyy520.com.cdn.ns1011.com
 .ntfsformac.cc
 .ntfsformac.cn
 .log.ntyy888.com
@@ -3532,7 +3541,6 @@
 .anews7.nvwu.com
 .target.nxp.com.cn
 .ad-static.nxtsun.com
-.logserver.nzxcloud.cn
 .o5y2zd1lq8.com
 .o8u3n4q7fe.com
 .oaclrst.cn
@@ -3551,7 +3559,6 @@
 .ockmarket.shop
 .offerstrack.net
 .officialdtspharmacy.shop
-.officialriskmadeinwarsaw.shop
 .offie-wps.com.cn
 .ad.ofweek.com
 .a.oh100.com
@@ -3560,9 +3567,9 @@
 .oj95rctd5.com
 .ojg8sflgl.com
 .ojmv.cn
+.okmgy.cn
 .analytics.okorder.com
 .oldulgk.cn
-.oliviachic.com
 .oneapm.com
 .onelnk.com
 .click.oneplus.cn
@@ -3601,7 +3608,6 @@
 .bidder.dsp.outfit7.com
 .hb-af-us-central1.outfit7.com
 .revive.outin.cn
-.outlook-serv-coral.vercel.app
 .ouyaoxiazai.com
 .overlay.top
 .ovnrmvg.cn
@@ -3627,7 +3633,6 @@
 .analytics.partnerboost.com
 .app.partnerboost.com
 .bt1.patexplorer.com
-.pative.shop
 .pbaiyho.cn
 .m.pc6.com
 .ipad.pc899.cn
@@ -3641,13 +3646,14 @@
 .pdhhmf.cn
 .a8.jp.peacebird.com
 .eloqua.pearsonvue.com.cn
-.peiyou.com
+.ad.data.peasun.net
 .pelletshoponline.com
 .pengauto.cn
 .adver.pengyou.com
 .penxiangge.com
 .counter.people.cn
 .ads.people.com.cn
+.pmm.people.com.cn
 .pepnsnq.cn
 .pepsico.com.cn
 .pfhub.petitfute.cn
@@ -3656,7 +3662,6 @@
 .pfqwbqs.cn
 .smetrics.marketing.lighting.philips.com.cn
 .phr3qfcmb.com
-.pikacn.com
 .adim.pinduoduo.com
 .dspsdk.pinduoduo.com
 .images.pinduoduo.com
@@ -3687,6 +3692,7 @@
 .i.pokerbros.net
 .polksvo.vercel.app
 .polyfill-js.cn
+.stats-cdn.polyspeak.ai
 .pooldayshop.shop
 .poopflavored.beer
 .pop800.com
@@ -3696,7 +3702,6 @@
 .fp-it-acc.portal101.cn
 .poseidonbikeworld.shop
 .webtrack.pospal.cn
-.potflourri.shop
 .log.cs.pp.cn
 .patriot.cs.pp.cn
 .server.m.pp.cn
@@ -3726,6 +3731,7 @@
 .puma-france.fr
 .pig.pupuapi.com
 .pure-baby.shop
+.purpose36.com
 .pushauction.com
 .smetrics.pwccn.com
 .target.pwccn.com
@@ -3956,6 +3962,7 @@
 .ssp.qq.com
 .stat.3g.music.qq.com
 .stat.gamedl.qq.com
+.stat.music.qq.com
 .statistic.qzone.qq.com
 .stdl.qq.com
 .tbsone.imtt.qq.com
@@ -4007,6 +4014,7 @@
 .sdk-ab-config.qquanquan.com
 .tracelog-debug.qquanquan.com
 .f.qstatic.com
+.qstodypr.cc
 .ad-cdn.qtfm.cn
 .adlaunch.qtfm.cn
 .api-zhibo.qtfm.cn
@@ -4040,6 +4048,7 @@
 .ads3-normal-hl.zijieapi.com.queniurc.com
 .p3-ad-sign.byteimg.com.queniusy.com
 .ads3-normal.zijieapi.com.queniusz.com
+.lf3-analytics.bytescm.com.queniuuf.com
 .sf3-fe-tos.pglstatp-toutiao.com.queniuuf.com
 .api-access.pangolin-sdk-toutiao-b.com.queniuyk.com
 .api-access.pangolin-sdk-toutiao.com.queniuyk.com
@@ -4102,6 +4111,7 @@
 .rcqmvmq.cn
 .ads.rctiplus.com
 .reachmax.cn
+.iot-cn-logser.realme.com
 .sentry.realme.net
 .bdapi-ads.realmemobile.com
 .bdapi-in-ads.realmemobile.com
@@ -4113,9 +4123,11 @@
 .images.response.reedexpo.com.cn
 .news.reedexpo.com.cn
 .solutions.refinitiv.cn
+.reiffdi.cn
 .www2.info.renesas.cn
 .ebp.renren.com
 .jebe.renren.com
+.renwoxingcap.cn
 .renzhen8.cn
 .api.revenuads.com
 .info.revvity.cn
@@ -4202,6 +4214,7 @@
 .adrs.sdo.com
 .dwtracking.sdo.com
 .reportsk.web.sdo.com
+.sdyongyan.com.cn
 .sdzhongke.cn
 .analytics.apps.seabroadnet.com
 .lf3-ad.searchpstatp.com
@@ -4219,24 +4232,31 @@
 .sglyd.cn
 .w88.shanghaidisneyresort.com.cn
 .api.shanghailingye.cn
+.bid.shanghailingye.cn
 .js.shangxueba.com
+.shanhulan.cn
 .shanhutech.cn
 .sc.shayugg.com
 .link.shengcekeji.com
 .shenshiads.com
+.shgansheng.cn
 .hm.e.shifen.com
 .httpdns.n.shifen.com
 .jpaasne.e.shifen.com
+.shihuo-new.log.shihuocdn.cn
+.shihuo.log.shihuocdn.cn
 .statichf.shihuocdn.cn
 .shilian168.cn
+.shinedaily.cn
 .metrics-v1.shiyue.com
-.ad-pool.shiyuegame.com
 .ad.shobo.cn
 .shopfreestylephoto.com
 .1.shopit.cn
+.sentry.shoplazza.com
 .shopmaxusersatzteile.shop
 .shoprseasafetyoutlet.shop
 .shopskydance.shop
+.shoujiawang.cn
 .ads-shopping.shouqianba.com
 .shrobotics.cn
 .shuiguo.com
@@ -4309,7 +4329,6 @@
 .sinawap.com
 .sincerehomegoods.shop
 .mail.siom.ac.cn
-.sioq.cn
 .siqc.cn
 .sirsplajp.com
 .analytics.sixt.cn
@@ -4363,6 +4382,7 @@
 .ib.snssdk.com
 .ic.snssdk.com
 .is.snssdk.com
+.jsb.snssdk.com
 .log.snssdk.com
 .log-hl.snssdk.com
 .log-lf.snssdk.com
@@ -4390,7 +4410,6 @@
 .social-touch.com
 .sociasl.eu.cc
 .wct.softonic.cn
-.softxz.com
 .adx.sogaha.cn
 .123.sogou.com
 .files2.sogou.com
@@ -4453,6 +4472,7 @@
 .ad.southcn.com
 .sgg.southcn.com
 .cod.southmoney.com
+.spamhaus.help
 .spst2.com
 .srbzw.cn
 .srqxnvjdd.com
@@ -4465,7 +4485,6 @@
 .staticfile.net
 .staticfile.org
 .trackmarketing.staubli.cn
-.staud.co.at
 .ste000u5mk.com
 .steamproxy.net
 .stenchmaxx.study
@@ -4504,7 +4523,6 @@
 .t28goe.cn
 .t9x2gu6it3.com
 .ta7tfk0o2h.com
-.taatisd.shop
 .taatisv.shop
 .taboola.com.cn
 .mxana.tacool.com
@@ -4617,12 +4635,12 @@
 .taqwahajjumrah.com
 .taschencollection.com
 .gamelogs-ttxq.tataxingqiu.com
-.tb4gv2cp5z.com
 .all.cnzz.com.danuoyi.tbcache.com
 .error.taobao.com.danuoyi.tbcache.com
 .httpdns.danuoyi.tbcache.com
 .image-ad.sm.cn.danuoyi.tbcache.com
 .g.tbcdn.cn
+.a1.tbuz.com.cn
 .dlied6.yz.tcdnos.com
 .tchkcc.cn
 .sg.tdatamaster.com
@@ -4635,8 +4653,9 @@
 .tongji.techweb.com.cn
 .tecunonline.com
 .teddymobile.cn
-.teeshoppen.shop
+.lpbhnv.telemundolasvegas.com
 .data.tempersyi.com
+.inland-sdklog.trtc.tencent-cloud.com
 .apd-pcdnvodstat.teg.tencent-cloud.net
 .apd-pcdnwxlogin.teg.tencent-cloud.net
 .apd-pcdnwxnat.teg.tencent-cloud.net
@@ -4682,7 +4701,6 @@
 .testin.cn
 .tgfyq.cn
 .th7.cn
-.thehochzeitsdekorationen.shop
 .advert.api.thejoyrun.com
 .adpai.thepaper.cn
 .somni.mapac.thermofisher.cn
@@ -4717,7 +4735,6 @@
 .tjfytech.com
 .tjnwfjy.cn
 .tjsptech.com
-.tkij.cn
 .ads-vp5-xhscdn.tliveapp.com
 .livetech.shopee.com.br.tlivecdn.com
 .tlsgq.cn
@@ -4775,14 +4792,16 @@
 .trafficjam.cn
 .transplantation.org.cn
 .analysis.tratao.com
-.trinaturkwear.com
 .sentry-lb.lenovo.com.cn.trpcdn.net
 .ta.trs.cn
 .ad.truerun.com
+.truly1-sit6.cfd
+.truly8-explicabo4.cfd
 .trumerholz-store.shop
 .trustutn.org
 .ts166.net
 .ttdbh.com
+.ttimoo.com
 .www.ttyyuuoo.com
 .tudou.com
 .go.tuev.cn
@@ -4810,6 +4829,7 @@
 .txscn.cn
 .m.txtxr.com
 .ty.cn
+.tzcfyre.cn
 .u7u9.com
 .u88.cn
 .log.ubianet.com
@@ -4849,6 +4869,7 @@
 .puds.ucweb.com
 .px-intl.ucweb.com
 .safe.ucweb.com
+.sea.napi.ucweb.com
 .uc.ucweb.com
 .uc9.ucweb.com
 .ucads.ucweb.com
@@ -4881,6 +4902,7 @@
 .umiwi.com
 .unionli.com
 .unionsy.com
+.uniswap-binance.cn
 .cdp.cloud.unity.cn
 .metrics2.unity.cn
 .ads.unitychina.cn
@@ -4906,6 +4928,7 @@
 .uschesssalesstore.shop
 .ushaqi.com
 .gyqpyr.utsource.net
+.utywsi.cn
 .dlog-config.uu.cc
 .jdlog.uu.cc
 .ms-report.uu.cc
@@ -4941,7 +4964,6 @@
 .analytics.umetrip.com.c.vedcdnlb.com
 .sentry-26.meitu.com.c.vedcdnlb.com
 .sentry.meitu-int.com.c.vedcdnlb.com
-.venauniformystyle.shop
 .g.analytics.versa-ai.com
 .veryboys.com
 .vhgu5ivtew.com
@@ -4959,8 +4981,6 @@
 .n-st.vip.com
 .in.vipliangmei.com
 .smetrics.visitsingapore.com.cn
-.vitaminversandonline.shop
-.vitsend.com
 .adlog.vivo.com
 .ads-api.vivo.com
 .bhwkju.vivo.com
@@ -5141,7 +5161,6 @@
 .mx-vcode-or.vivoglobal.com
 .onrt-stsdk.vivoglobal.com
 .ru-album-api.vivoglobal.com
-.ru-analyzer-appstore.vivoglobal.com
 .ru-commonitor-stsdk.vivoglobal.com
 .ru-comonrt-stsdk.vivoglobal.com
 .ru-comort-stsdk.vivoglobal.com
@@ -5231,10 +5250,10 @@
 .vungle.cn
 .bu1.vvvdj.com
 .vwe5pjt0jq.com
+.vwkhdi.cn
 .vx2tbw9xin.com
 .vxhsj.cn
 .vyye.cn
-.vzia.cn
 .w8.com.cn
 .w97nv5ibv4.com
 .tongdun-fingerprint.walmartmobile.cn
@@ -5245,7 +5264,6 @@
 .analytics.wanmei.com
 .analytics-gw.games.wanmei.com
 .clientlog.wanmei.com
-.dlog.wanmei.com
 .log1.wanmei.com
 .log2.wanmei.com
 .data.waptime.cn
@@ -5292,17 +5310,15 @@
 .badjs.weixinbridge.com
 .ads.welltalky.cn
 .code.wenbanzhu.com
-.ad.weplayer.cc
-.bugly.weplayer.cc
-.crosspromotion.weplayer.cc
 .count.west263.com
 .crashsight.wetest.net
 .perfsight.wetest.net
 .htrace.wetvinfo.com
 .mtrace.wetvinfo.com
-.wfvs.cn
 .whaup-whin.shop
+.sentry-pub-ws.payerplus.ai.whecloud.com
 .sentry.oihlecz.com.whecloud.com
+.intl-sdklog.whyrtc.com
 .whytd.com
 .log.wifi.com
 .a.wifi33.com
@@ -5363,8 +5379,10 @@
 .mo.res.wpscdn.cn
 .abroadad.cache.wpscdn.com
 .wpwpquse.cn
+.log.wqxsw.com
 .wrating.com
 .ad.12306.cn.wscdns.com
+.ad.admin.ourgame.com.wscdns.com
 .analytics.95516.com.wscdns.com
 .wsds.cn
 .mlog.wangsu.com.wswebcdn.com
@@ -5559,6 +5577,8 @@
 .hi.xiunm.cn
 .xiyouence.com
 .xjl2ts2q6a.com
+.xjx11221ts.com
+.xkmwxwy.cn
 .ad.xlgogo.com
 .pcdn.xmcdn.com
 .z1hihu.xmcimg.com
@@ -5619,6 +5639,7 @@
 .prd-collect-llm.xverse.cn
 .xvhttu3c9.com
 .cc.xwscg.com
+.xxguan.cn
 .p2p-punch.xxpkg.com
 .xy.com
 .xycdn.com
@@ -5650,6 +5671,7 @@
 .logs-bigdata.yeehaw.com.cn
 .yeezys.co.at
 .a.yellowurl.cn
+.yemnn.cn
 .yeql3hzbd.com
 .bi.yeshen.com
 .counter.yesky.com
@@ -5700,6 +5722,7 @@
 .yncjsc.cn
 .ad123.ynet.com
 .analytics.ynu.edu.cn
+.ynyfcz.cn
 .yodo1.com
 .ocd.yodo1api.com
 .olc.yodo1api.com
@@ -5779,7 +5802,7 @@
 .httpdns.yunxindns.com
 .statistic-overseas.yunxinfw.com
 .yunxish.com
-.www.yuyue008.cn
+.yuyue008.cn
 .yvdb.cn
 .yw800.com.cn
 .ywkkmze.cn
@@ -5834,8 +5857,6 @@
 .xue.zbyw.cn
 .star.zcnet.net
 .log.zcool.com.cn
-.zdh10230lo.com
-.zdh11040lo.com
 .sentry-monitor-new.zdmimg.com
 .detaillog-eu-base.zego.im
 .detaillog-all.zegocloud.com
@@ -5855,7 +5876,6 @@
 .zhanzhang.net
 .www.zhaohainan.cn
 .mg09.zhaopin.com
-.sentry.zhaopin.com
 .slotabrosdev.zharev.com
 .slotabrosuat.zharev.com
 .cdnlog.zhenai.com
@@ -5957,6 +5977,7 @@
 .view.zijieapi.com
 .zixunkefu.net
 .s.zixuntop.com
+.zjhnzn.cn
 .dig.zjurl.cn
 .dm.zjut.cc
 .abcd.zle.com
@@ -5968,6 +5989,7 @@
 .p.zol-img.com.cn
 .cpro.zol.com.cn
 .down10d.zol.com.cn
+.dynamic.zol.com.cn
 .imp.zol.com.cn
 .js.zol.com.cn
 .pv.zol.com.cn
@@ -5996,7 +6018,6 @@
 .zwlpdo.cn
 .tc.zxcvbnml.com
 .5mm.zxfw5.cn
-.zxzs365.cn
 .httpdns.zybang.com
 .syh.zybang.com
 .zygkzytb.cn
