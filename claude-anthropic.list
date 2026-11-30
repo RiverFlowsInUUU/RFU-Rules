@@ -1,0 +1,77 @@
+# NAME: Claude/Anthropic（vendor 专属整合集 · Surge ruleset）
+# 生成: skill/scripts/build_claude.py 从 claude_sources/ 的 5 份上游快照归并重建
+#   上游: blackmatrix7 Claude/Anthropic · xiaolai · imetn · AS9929（4 项目 5 文件）
+# 合计: 55 条 —— 本行为条数唯一真源（自动统计，勿手抄）
+#
+# 定位: vendor 专属包，**不是**通用零 IP AI 集。故保留 IP-CIDR/IP-ASN/PROCESS-NAME，
+#       且不套用 AI 黑名单（stripe/sentry/persona 等是 Claude 真实依赖）。
+# 纪律: IP 规则一律带 no-resolve（防 DNS 泄露）；DOMAIN 被父域 SUFFIX 覆盖者删；
+#       KEYWORD 与同值 SUFFIX 并存删 KEYWORD —— 均纯去冗余、不改落点。
+#
+# ==== 00 Claude 首方 ====
+DOMAIN,anthropic-com.ghost.io
+DOMAIN,anthropic.com.cdn.cloudflare.net
+DOMAIN,servd-anthropic-website.b-cdn.net
+DOMAIN-SUFFIX,ant.dev
+DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,antspace.dev
+DOMAIN-SUFFIX,clau.de
+DOMAIN-SUFFIX,claude.ai
+DOMAIN-SUFFIX,claude.app
+DOMAIN-SUFFIX,claude.com
+DOMAIN-SUFFIX,claudemcpclient.com
+DOMAIN-SUFFIX,claudemcpcontent.com
+DOMAIN-SUFFIX,claudeusercontent.com
+DOMAIN-SUFFIX,modelcontextprotocol.io
+
+# ==== 10 第三方依赖(登录/支付/风控/遥测) ====
+DOMAIN,browser-intake-us5-datadoghq.com
+DOMAIN,http-intake.logs.us5.datadoghq.com
+DOMAIN,us5.datadoghq.com
+DOMAIN-SUFFIX,challenges.cloudflare.com
+DOMAIN-SUFFIX,frompersona.com
+DOMAIN-SUFFIX,growthbook.io
+DOMAIN-SUFFIX,hcaptcha.com
+DOMAIN-SUFFIX,intercom-messenger.com
+DOMAIN-SUFFIX,intercom.io
+DOMAIN-SUFFIX,intercomassets.com
+DOMAIN-SUFFIX,intercomcdn.com
+DOMAIN-SUFFIX,recaptcha.net
+DOMAIN-SUFFIX,segment.io
+DOMAIN-SUFFIX,sentry.io
+DOMAIN-SUFFIX,siftscience.com
+DOMAIN-SUFFIX,statsigapi.net
+DOMAIN-SUFFIX,stripe.com
+DOMAIN-SUFFIX,stripe.network
+DOMAIN-SUFFIX,stripecdn.com
+DOMAIN-SUFFIX,usefathom.com
+DOMAIN-SUFFIX,withpersona.com
+DOMAIN-SUFFIX,yoti.com
+
+# ==== 70 其他 ====
+DOMAIN,fcmtoken.googleapis.com
+DOMAIN,maps.googleapis.com
+DOMAIN,storage.googleapis.com
+
+# ==== 80 关键词(兜底) ====
+DOMAIN-KEYWORD,anthropic
+DOMAIN-KEYWORD,browser-intake
+DOMAIN-KEYWORD,claude
+DOMAIN-KEYWORD,datadog
+DOMAIN-KEYWORD,sentry
+DOMAIN-KEYWORD,sift
+
+# ==== 90 IP/ASN(Anthropic 基础设施) ====
+IP-ASN,399358,no-resolve
+IP-CIDR,153.61.208.0/20,no-resolve
+IP-CIDR,153.61.224.0/22,no-resolve
+IP-CIDR,160.79.104.0/21,no-resolve
+IP-CIDR,160.79.104.0/23,no-resolve
+IP-CIDR,34.8.0.0/16,no-resolve
+IP-CIDR6,2607:6bc0::/32,no-resolve
+IP-CIDR6,2607:6bc0::/48,no-resolve
+
+# ==== 91 进程(Mac) ====
+PROCESS-NAME,Claude
+PROCESS-NAME,Claude Helper
+
