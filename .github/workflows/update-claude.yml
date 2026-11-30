@@ -1,0 +1,65 @@
+name: Claude pack refresh (monthly)
+
+# Claude/Anthropic 专属包**月更**（比 ads/direct/AI 的周更稀疏 —— Claude 依赖链变化慢）。
+# 冻结 5 份上游快照 → build_claude.py 重建 claude-anthropic.list → to_mihomo_claude.py 出 .yaml。
+# 有 diff 才提交；任一抓取失败 ⇒ freeze_claude 退出码 1 ⇒ 本工作流失败 ⇒ 不提交半新半旧。
+on:
+  schedule:
+    # UTC 每月 1 日 19:00 = 北京/台北 每月 2 日 03:00
+    - cron: "0 19 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: claude-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: ① 抓取 Claude 上游快照（任一失败即整体失败）
+        run: python skill/scripts/freeze_claude.py
+
+      - name: ② 重建 list + yaml
+        run: |
+          python skill/scripts/build_claude.py
+          python skill/scripts/to_mihomo_claude.py
+
+      - name: ③ 有 diff 才提交（无 diff 静默结束）
+        run: |
+          git config user.name  "rfu-updater"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Claude 包无变化，零 diff，不提交"
+          else
+            git commit -m "⬆️ Claude 包月更 $(date -u +%F)"
+            git push
+          fi
+
+      - name: ④ 失败报警（自动开 issue；已有未闭合报警则追加评论）
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          MARKER="Claude 月更失败"
+          open_num=$(gh issue list --search "$MARKER in:title state:open" \
+            --json number --jq '.[0].number // empty')
+          body="**运行**：${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
+          **时间**：$(date -u '+%F %T UTC')
+          Claude 上游抓取/重建任一环节失败，仓库快照保持上一次成功状态（不提交半新半旧）。"
+          if [ -n "$open_num" ]; then
+            gh issue comment "$open_num" --body "$body"
+          else
+            gh issue create --title "⏰ $MARKER（$(date -u +%F)，待排查）" --body "$body"
+          fi
