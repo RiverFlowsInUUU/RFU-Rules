@@ -1,9 +1,9 @@
 # NAME: Claude/Anthropic（vendor 专属整合集 · Surge ruleset）
 # 生成: skill/scripts/build_claude.py 从 claude_sources/ 的 5 份上游快照归并重建
 #   上游: blackmatrix7 Claude/Anthropic · xiaolai · imetn · AS9929（4 项目 5 文件）
-# 合计: 55 条 —— 本行为条数唯一真源（自动统计，勿手抄）
+# 合计: 53 条 —— 本行为条数唯一真源（自动统计，勿手抄）
 #
-# 定位: vendor 专属包，**不是**通用零 IP AI 集。故保留 IP-CIDR/IP-ASN/PROCESS-NAME，
+# 定位: vendor 专属包，**不是**通用零 IP AI 集。故保留 IP-CIDR/IP-ASN（无 PROCESS-NAME，四端通用），
 #       且不套用 AI 黑名单（stripe/sentry/persona 等是 Claude 真实依赖）。
 # 纪律: IP 规则一律带 no-resolve（防 DNS 泄露）；DOMAIN 被父域 SUFFIX 覆盖者删；
 #       KEYWORD 与同值 SUFFIX 并存删 KEYWORD —— 均纯去冗余、不改落点。
@@ -70,8 +70,4 @@ IP-CIDR,160.79.104.0/23,no-resolve
 IP-CIDR,34.8.0.0/16,no-resolve
 IP-CIDR6,2607:6bc0::/32,no-resolve
 IP-CIDR6,2607:6bc0::/48,no-resolve
-
-# ==== 91 进程(Mac) ====
-PROCESS-NAME,Claude
-PROCESS-NAME,Claude Helper
 

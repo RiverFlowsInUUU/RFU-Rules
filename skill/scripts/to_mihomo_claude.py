@@ -35,7 +35,7 @@ HEADER = '''# claude-anthropic.yaml
 # 条数：%d
 # 格式：mihomo rule-provider（format: yaml / behavior: classical）
 #
-# ⚠️ 含 IP-CIDR / IP-ASN / PROCESS-NAME，必须用 classical；domain 行为下它们不可用。
+# ⚠️ 含 IP-CIDR / IP-ASN，必须用 classical；domain 行为下它们不可用。
 #########################################
 '''
 

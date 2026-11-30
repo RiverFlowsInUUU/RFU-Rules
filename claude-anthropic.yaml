@@ -2,10 +2,10 @@
 # ⚠️ 由 skill/scripts/to_mihomo_claude.py 从 claude-anthropic.list 生成，请勿手工编辑。
 #    真源链：claude_sources/（5 份上游快照）→ build_claude.py → claude-anthropic.list → 本文件。
 #
-# 条数：55
+# 条数：53
 # 格式：mihomo rule-provider（format: yaml / behavior: classical）
 #
-# ⚠️ 含 IP-CIDR / IP-ASN / PROCESS-NAME，必须用 classical；domain 行为下它们不可用。
+# ⚠️ 含 IP-CIDR / IP-ASN，必须用 classical；domain 行为下它们不可用。
 #########################################
 
 payload:
@@ -62,5 +62,3 @@ payload:
   - 'IP-CIDR,34.8.0.0/16,no-resolve'
   - 'IP-CIDR6,2607:6bc0::/32,no-resolve'
   - 'IP-CIDR6,2607:6bc0::/48,no-resolve'
-  - 'PROCESS-NAME,Claude'
-  - 'PROCESS-NAME,Claude Helper'

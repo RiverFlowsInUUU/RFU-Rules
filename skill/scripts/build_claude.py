@@ -5,7 +5,7 @@
 定位：这是一个 **vendor 专属包**（不是通用 AI 集 surge-ai.list）。因此：
   · **保留 IP-CIDR / IP-CIDR6 / IP-ASN**（Anthropic 自有基础设施 AS399358，随区域扩张更新）；
     输出时 IP 规则一律补 `no-resolve`（防 DNS 泄露面）。
-  · **保留 PROCESS-NAME**（Claude / Claude Helper，Mac 进程匹配；iOS 忽略无害）。
+  · **不含 PROCESS-NAME**（Egern 无进程规则类型；为四端通用，进程匹配不写入规则包——Surge Mac 改由域名/IP 命中，损失可忽略）。
   · **不套用 AI 黑名单**：stripe / sentry / segment / intercom / persona / yoti / hcaptcha /
     recaptcha / datadog 等是 Claude 登录、支付、风控、遥测的真实依赖，必须收进来。
     代价（已知并接受）：这些是广域第三方，会把全站同源流量一并导向 Claude 组。
@@ -48,7 +48,7 @@ SOURCES = [
 ]
 
 OK_TYPES = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD",
-            "IP-CIDR", "IP-CIDR6", "IP-ASN", "PROCESS-NAME"}
+            "IP-CIDR", "IP-CIDR6", "IP-ASN"}
 IP_TYPES = {"IP-CIDR", "IP-CIDR6", "IP-ASN"}
 
 
@@ -141,7 +141,7 @@ def main() -> int:
         "#   上游: blackmatrix7 Claude/Anthropic · xiaolai · imetn · AS9929（4 项目 5 文件）",
         f"# 合计: {total} 条 —— 本行为条数唯一真源（自动统计，勿手抄）",
         "#",
-        "# 定位: vendor 专属包，**不是**通用零 IP AI 集。故保留 IP-CIDR/IP-ASN/PROCESS-NAME，",
+        "# 定位: vendor 专属包，**不是**通用零 IP AI 集。故保留 IP-CIDR/IP-ASN（无 PROCESS-NAME，四端通用），",
         "#       且不套用 AI 黑名单（stripe/sentry/persona 等是 Claude 真实依赖）。",
         "# 纪律: IP 规则一律带 no-resolve（防 DNS 泄露）；DOMAIN 被父域 SUFFIX 覆盖者删；",
         "#       KEYWORD 与同值 SUFFIX 并存删 KEYWORD —— 均纯去冗余、不改落点。",
