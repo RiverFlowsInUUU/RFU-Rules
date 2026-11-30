@@ -2,7 +2,7 @@
 # 生成: 由 skill/scripts/build_ai.py 从 ai_sources/ 的 10 份上游快照归并重建
 #   上游快照随 update.yml 周更刷新；归并器的人工裁定随每次重建恒定生效。
 # 生成脚本: skill/scripts/build_ai.py（源目录: ai_sources/）
-# 合计: 327 条规则 —— 本行为条数唯一真源（自动统计，勿手抄到别处）
+# 合计: 328 条规则 —— 本行为条数唯一真源（自动统计，勿手抄到别处）
 #
 # ============ 上游来源详细信息 ============
 #
@@ -360,6 +360,7 @@ DOMAIN-SUFFIX,elevenlabsusercontent.com
 DOMAIN-SUFFIX,facebook.com
 DOMAIN-SUFFIX,fbcdn.net
 DOMAIN-SUFFIX,g.ai
+DOMAIN-SUFFIX,gemma.ai
 DOMAIN-SUFFIX,grazie.ai
 DOMAIN-SUFFIX,grazie.aws.intellij.net
 DOMAIN-SUFFIX,h2o.ai

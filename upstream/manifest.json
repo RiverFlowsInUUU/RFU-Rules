@@ -1,5 +1,5 @@
 {
-  "frozen_at": "2026-11-22T23:55:31+00:00",
+  "frozen_at": "2026-11-30T00:56:07+00:00",
   "policy": "上游快照落盘，构建只读 upstream/，不联网。jinx 钉死 3.2.3，其余源每周由定时工作流刷新。要更新跑 skill/scripts/freeze_upstream.py。",
   "hash_basis": "bytes 与 sha256 均按换行归一化（LF）后的文本计算，与仓库内 .gitattributes 的 eol=lf 一致。",
   "jinx_commit": "c85751d",
@@ -53,35 +53,35 @@
       "group": "217heidai",
       "path": "217heidai/adblocksurgelite.list",
       "url": "https://github.com/217heidai/adblockfilters/releases/download/rule/adblocksurgelite.list",
-      "sha256": "27d9d6164417fb55ce1adf8a68c0ebb2e00fe053dc587599daf34c4fafeb9345",
-      "bytes": 127775,
-      "lines": 6016,
+      "sha256": "2bdcb8e8113dd789c6d101532e4ff9e87677282b43aa1e3261ecd66f197029d3",
+      "bytes": 127161,
+      "lines": 5902,
       "note": "16 源聚合后 ∩ china.txt 的 lite 档（DOMAIN-SET 格式）"
     },
     {
       "group": "217heidai",
       "path": "217heidai/china.txt",
       "url": "https://github.com/217heidai/adblockfilters/releases/download/domain/china.txt",
-      "sha256": "65e1b98d13e4c33cc6132c466e3ab513371cef7dee864c46114f480d557a6b2f",
-      "bytes": 174746,
-      "lines": 9612,
+      "sha256": "ed05b8103174e175bd50a5c69a0d0a4e4fd1b4902c6bd13790636c0f92792a8a",
+      "bytes": 173396,
+      "lines": 9424,
       "note": "中国域名清单（判定「中国生态」的基准）"
     },
     {
       "group": "cn",
       "path": "cn/AdGuard_Chinese_filter.txt",
       "url": "https://github.com/217heidai/adblockfilters/releases/download/source/AdGuard_Chinese_filter.txt",
-      "sha256": "2a8e855f2f0e6fb0a9b8476e8f3efbda1839c08744dab8ec6f8bf5678ffae790",
-      "bytes": 734083,
-      "lines": 21053,
+      "sha256": "e0520eb2237fbbea9c58ad90e0df5b69d942d18317a521874af834048394ab83",
+      "bytes": 735689,
+      "lines": 21134,
       "note": "AdGuard 官方中文过滤器"
     },
     {
       "group": "cn",
       "path": "cn/AWAvenue_Ads_Rule.txt",
       "url": "https://github.com/217heidai/adblockfilters/releases/download/source/AWAvenue_Ads_Rule.txt",
-      "sha256": "b79862f3cf66cd0d5a24318c724b0932cc9bb1bf6c344e0c7fb41f6adddacce5",
-      "bytes": 23792,
+      "sha256": "9c7204be5180e33ed97d2f7b8dc9fc1b61e6aabdaafa149ed9165636294f7f7b",
+      "bytes": 23771,
       "lines": 993,
       "note": "秋风广告规则"
     },
@@ -89,9 +89,9 @@
       "group": "cn",
       "path": "cn/jiekouAD.txt",
       "url": "https://github.com/217heidai/adblockfilters/releases/download/source/jiekouAD.txt",
-      "sha256": "2900f837d46b5c501b2cd0aa6e986062e2e835585e5c13304b1fc2fd1f3794ba",
-      "bytes": 130003,
-      "lines": 5385,
+      "sha256": "d6de8f68e79c60ac6bf523f9c3ac7ad72530f0b5564964f7dec663477a91ba8a",
+      "bytes": 130034,
+      "lines": 5386,
       "note": "接口广告源（灰产长尾多，靠准入规则滤）"
     },
     {
