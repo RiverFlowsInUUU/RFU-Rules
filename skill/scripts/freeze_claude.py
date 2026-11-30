@@ -170,7 +170,7 @@ def cmd_fetch() -> int:
     frozen_at = max(e["fetched_at"] for e in entries)
     mf = {
         "frozen_at": frozen_at,
-        "policy": "Claude/Anthropic 专属包的 5 份上游快照；由 update.yml 刷新，build_claude.py 只读本目录离线归并。"
+        "policy": "Claude/Anthropic 专属包的 5 份上游快照；由 update-claude.yml 月更刷新，build_claude.py 只读本目录离线归并。"
                   "允许 IP-CIDR/IP-ASN/PROCESS-NAME，且不套用 AI 黑名单（stripe/sentry 等是 Claude 真实依赖）。",
         "sources": entries,
     }

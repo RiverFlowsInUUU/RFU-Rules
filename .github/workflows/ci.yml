@@ -62,3 +62,14 @@ jobs:
         # 独立于 ② 的 ads/direct 产物族：AI 集含 DOMAIN-KEYWORD 与 URL-REGEX，
         # 只能走 classical，且由另一组上游快照驱动。不联网，只读仓内快照。
         run: python skill/tests/verify_ai.py
+
+      - name: ⑤ Claude 包闸门（快照完整 / list+yaml 可复现）
+        # Claude/Anthropic 专属包：同样不联网、只读 claude_sources/。
+        # 先验快照未被手改（freeze_claude --check），再重建 list+yaml 并断言与仓内
+        # 已提交产物逐字一致 —— 改了上游源却忘了重建、或手改产物，都会在此判负。
+        run: |
+          python skill/scripts/freeze_claude.py --check
+          python skill/scripts/build_claude.py
+          python skill/scripts/to_mihomo_claude.py
+          git diff --exit-code -- claude-anthropic.list claude-anthropic.yaml
+
