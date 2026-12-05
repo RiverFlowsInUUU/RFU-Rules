@@ -20,6 +20,8 @@
 *.jpg binary
 *.ico binary
 *.srs binary
+# mihomo MRSv1（zstd 流）：绝不可做行尾转换，声明为二进制
+*.mrs   binary
 
 # 显式声明文本类型，避免被识别成二进制（扩大匹配面）
 *.md    text eol=lf
