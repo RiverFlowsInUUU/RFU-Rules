@@ -54,12 +54,13 @@ direct 仍由上游白名单瘦身而来。两者都只读 `upstream/`，**构�
      四类都是手写常量、随演进漂移，此类失真已发生六次且前五次全靠外部审查抓出
      （v5 3.3 提议 · v6 2.1 补②型 · v7 收窄②型范围并对齐护栏 · v8 2.1 补③型
      · v9 P3 补④型——负样本计数 12→18→20→21 漂了三次，同一族手写常量）。
- 14. mihomo domain 形态（mihomo-ads-domain.yaml / .mrs）与 classical 主机集等价 ——
+ 14. mihomo domain 形态（ads / direct 各一对 .yaml + .mrs）与 classical 主机集等价 ——
      ①两份产物存在非空；②domain 条目必须是 clash 通配写法（带 DOMAIN-SUFFIX 前缀的
      会被 mihomo 静默丢弃，是该支路唯一「全绿但全不匹配」的死法）；③mrs 的 header
      自述（behavior=Domain / count）与 yaml 一致；④三向取值：条目本身命中、条目子域
      命中（'+.' 后缀语义）、随机伪域名与「xx.com 之于 x.com」的段边样本不命中；
-     ⑤可复现：正文 == 生成器输出、表头 == 从 ads 产物派生的期望值（证明文件出自生成链）。
+     DOMAIN 条目的子域**不**命中（direct 侧靠这条，弄错=整族放行）；⑤可复现：正文 == 生成器输出、
+     表头 == 从同家族 classical 产物派生的期望值（证明文件出自生成链）。
      ⚠️ 本段的 mrs 解析器与查询器照 mihomo 源码**独立重写**，不复用 convert_ruleset.py
      的编码器 —— 否则两边同错也是绿。
 
@@ -1416,8 +1417,6 @@ def collect_counts(root):
 #    判据若调用生成器，两边同错也是绿。这里的解析器与查询器都照 mihomo 源码
 #    独立重写（component/trie/domain_set.go 的 Has / domain_set_bin.go 的 ReadDomainSetBin），
 #    并用「正样本全 True + 负样本全 False + 子域必须命中」三向取值。
-DOMAIN_YAML = 'mihomo-ads-domain.yaml'
-DOMAIN_MRS = 'mihomo-ads-domain.mrs'
 
 
 class MrsDomainSet:
@@ -1542,108 +1541,122 @@ def _read_domain_yaml(path):
     return out
 
 
-def seg_mihomo_domain(root, rep):
-    """第 14 段：mihomo domain 形态（yaml / mrs）与 classical 语义等价。
+DOMAIN_FAMILIES = {
+    # 家族 -> (domain yaml, mrs)。classical 源取 PRODUCTS[fam]['mihomo']。
+    # ads 与 direct 都是纯域名类集子，两条线走同一套判据；AI / Claude 含
+    # KEYWORD·REGEX·IP-CIDR，domain 行为装不下，故不在此列。
+    'ads': ('mihomo-ads-domain.yaml', 'mihomo-ads-domain.mrs'),
+    'direct': ('mihomo-direct-domain.yaml', 'mihomo-direct-domain.mrs'),
+}
 
-    判据五型：
+def seg_mihomo_domain(root, rep):
+    """第 14 段：mihomo domain 形态（yaml / mrs）与 classical 语义等价 —— ads 与 direct 各一遍。
+
+    判据五型（逐家族）：
       ① 两份产物存在且非空；
       ② domain yaml 的条目是 clash 通配写法（'+.x' / 'x'），不是 'DOMAIN-SUFFIX,x'
         —— 后者在 domain 行为下会被 mihomo 当非法域名静默丢弃，是这条支路唯一
-        可能的「全绿但全不匹配」死法；
+        可能的「全绿但全不匹配」死法；条数还要与 classical 相等（防漏条/多条）；
       ③ mrs 的 header 自述（behavior=Domain / count）与 yaml 一致；
-      ④ 独立查询器三向取值：全部条目命中、条目子域命中、随机伪域名不命中；
-      ⑤ 可复现：正文 == 生成器输出、表头 == 由 ads 产物派生的期望值。
+      ④ 查询器四向取值：条目本身命中、DOMAIN-SUFFIX 的子域命中、
+        **DOMAIN 的子域不命中**、随机伪域名不命中；
+        ⚠️ 第三向只对 direct 有意义（放行集，弄错=整族放行），对 ads 无害；
+      ⑤ 可复现：正文 == 生成器输出、表头 == 由同家族 classical 产物派生的期望值。
         ①—④只看内容，手写一份语义等价的文件也能过；⑤才证明「文件出自生成链」。
         ⚠️ 表头不能从自身取（自引用会让「改表头」也全绿），这是负样本实测踩出来的。
     """
-    rep.section('14. mihomo domain 形态（yaml / mrs）== classical 语义')
+    rep.section('14. mihomo domain 形态（ads / direct）== classical 语义')
+    for fam, (yaml_name, mrs_name) in DOMAIN_FAMILIES.items():
+        _check_domain_family(root, rep, fam, yaml_name, mrs_name)
 
-    yaml_path = root / DOMAIN_YAML
-    mrs_path = root / DOMAIN_MRS
+
+def _check_domain_family(root, rep, fam, yaml_name, mrs_name):
+    """一个家族的 ①—⑤ 全跑（家族名进消息前缀，失败一眼可读）。"""
+    tag = '[%s] ' % fam
+    yaml_path, mrs_path = root / yaml_name, root / mrs_name
     ok = rep.judge(yaml_path.is_file() and mrs_path.is_file()
                    and yaml_path.stat().st_size > 0 and mrs_path.stat().st_size > 0,
-                   'domain',
-                   f'{DOMAIN_YAML} / {DOMAIN_MRS} 存在且非空')
+                   'domain', tag + '%s / %s 存在且非空' % (yaml_name, mrs_name))
     if not ok:
-        rep.judge(False, 'domain', '缺 domain 形态产物 → 跑 regen.sh 重生成',
+        rep.judge(False, 'domain', tag + '缺 domain 形态产物 → 跑 regen.sh 重生成',
                   'convert_ruleset.py --mihomo-domain 负责产出这两份')
         return
 
-    classical = [r for r in parse_mihomo(root / PRODUCTS['ads']['mihomo'])
-                 if r.startswith('DOMAIN-SUFFIX,')]
-    bare_src = [r.split(',', 1)[1] for r in classical]
+    rules = parse_mihomo(root / PRODUCTS[fam]['mihomo'])
+    ex_suffix = [r.split(',', 1)[1] for r in rules if r.startswith('DOMAIN-SUFFIX,')]
+    ex_exact = [r.split(',', 1)[1] for r in rules if r.startswith('DOMAIN,')]
     domains = _read_domain_yaml(yaml_path)
 
     # ② 预检：不允许出现 classical 写法
     bad_form = [d for d in domains if d.startswith('DOMAIN') or ',' in d]
     rep.judge(not bad_form, 'domain',
-              'domain yaml 条目是 clash 通配写法（无 DOMAIN-SUFFIX 前缀）'
+              tag + 'domain 条目是 clash 通配写法（无 DOMAIN-SUFFIX 前缀）'
               if not bad_form else
-              f'{len(bad_form)} 条 domain 条目仍带 classical 前缀（会被静默丢弃）',
+              tag + f'{len(bad_form)} 条仍带 classical 前缀（会被静默丢弃）',
               '\n'.join('  ' + d for d in bad_form[:5]) +
               '\ndomain 行为只认裸域名 / \'+.x\' / \'*.x\'；带前缀的条目 mihomo 只会打一条 warn 然后丢掉')
 
-    # ② 逐条等价：classical 的 DOMAIN-SUFFIX,x <-> domain 的 '+.x'
-    expect = ['+.' + d for d in bare_src]
-    rep.judge(sorted(expect) == sorted(domains), 'domain',
-              f'domain yaml 与 classical 逐条等价（{len(domains)} 条）'
-              if sorted(expect) == sorted(domains) else
-              'domain yaml 与 classical 条目不一致',
-              'classical 独有 %d 条 / domain 独有 %d 条'
-              % (len(set(expect) - set(domains)), len(set(domains) - set(expect))))
+    total = len(ex_suffix) + len(ex_exact)
+    rep.judge(len(domains) == total, 'domain',
+              tag + f'条目数 == classical（{total}）' if len(domains) == total else
+              tag + f'条目 {len(domains)} 条，classical 有 {total} 条（漏条或多条）')
 
     # ③ mrs header
     try:
         ds = MrsDomainSet(mrs_path)
     except Exception as exc:                            # noqa: BLE001
-        rep.judge(False, 'domain', 'mrs 解析失败：%s' % exc,
+        rep.judge(False, 'domain', tag + 'mrs 解析失败：%s' % exc,
                   '解压读结构照 mihomo component/trie/domain_set_bin.go；报错即产物不可被内核读取')
         return
     rep.judge(ds.behavior == 0, 'domain',
-              'mrs behavior 字节 = 0（Domain）' if ds.behavior == 0 else
-              'mrs behavior 字节 = %d（应为 0）' % ds.behavior)
+              tag + 'mrs behavior 字节 = 0（Domain）' if ds.behavior == 0 else
+              tag + 'mrs behavior 字节 = %d（应为 0）' % ds.behavior)
     rep.judge(ds.count == len(domains), 'domain',
-              f'mrs 自述条数 == domain yaml 条数（{ds.count}）' if ds.count == len(domains) else
-              f'mrs 自述 {ds.count} 条，yaml 实际 {len(domains)} 条')
+              tag + 'mrs 自述条数 == domain yaml 条数（%d）' % ds.count
+              if ds.count == len(domains) else
+              tag + 'mrs 自述 %d 条，yaml 实际 %d 条' % (ds.count, len(domains)))
 
-    # ④ 三向取值。查询器独立于生成器 —— 生成器全错也能在这里翻红。
-    bare = [d[2:] if d.startswith('+.') else d for d in domains]
-    miss = [d for d in bare if not ds.has(d)]
+    # ④ 四向取值。查询器独立于生成器 —— 生成器全错也能在这里翻红。
+    miss = [d for d in ex_suffix + ex_exact if not ds.has(d)]
     rep.judge(not miss, 'domain',
-              f'mrs 命中全部 {len(bare)} 条（含裸域）' if not miss else
-              f'{len(miss)} 条在 mrs 里查不到',
+              tag + f'mrs 命中全部 {total} 条（含裸域）' if not miss else
+              tag + f'{len(miss)} 条在 mrs 里查不到',
               '\n'.join('  ' + d for d in miss[:5]))
 
-    sub_miss = [d for d in bare[:400] if not ds.has('sub-check.' + d)]
+    sub_miss = [d for d in ex_suffix if not ds.has('sub-check.' + d)]
     rep.judge(not sub_miss, 'domain',
-              'mrs 命中条目的子域（\'+.\' 后缀语义成立）' if not sub_miss else
-              f'{len(sub_miss)} 条的子域未被命中（\'+.\' 语义丢了）',
+              tag + '后缀条目的子域命中（\'+.\' 后缀语义成立）' if not sub_miss else
+              tag + f'{len(sub_miss)} 条后缀条目的子域未被命中（\'+.\' 语义丢了）',
               '\n'.join('  sub-check.' + d for d in sub_miss[:5]))
+
+    leak = [d for d in ex_exact if ds.has('sub-check.' + d)]
+    rep.judge(not leak, 'domain',
+              tag + f'{len(ex_exact)} 条精确条目的子域未被放行（DOMAIN 语义成立）' if not leak else
+              tag + f'{len(leak)} 条精确条目把子域一起放行了（白名单会整族放行）',
+              '\n'.join('  sub-check.' + d for d in leak[:5]))
 
     probes = ['no-such-ad-domain.invalid', 'a.example', 'com',
               'sub-check.invalid', 'xn--not-in-list.example']
     probes += ['probe-%d.ads-rfu.test' % k for k in range(300)]
-    # 域段边界：条目 x.com 不该命中 xx.com
-    probes += ['x' + bare[k] for k in range(0, 200)]
+    probes += ['x' + d for d in (ex_suffix + ex_exact)[:200]]    # 域段边界：x.com 不该命中 xx.com
     false_hit = [p for p in probes if ds.has(p)]
     rep.judge(not false_hit, 'domain',
-              f'mrs 对 {len(probes)} 个集外域名全部不命中' if not false_hit else
-              f'{len(false_hit)} 个集外域名被误命中',
+              tag + f'mrs 对 {len(probes)} 个集外域名全部不命中' if not false_hit else
+              tag + f'{len(false_hit)} 个集外域名被误命中',
               '\n'.join('  ' + p for p in false_hit[:5]))
 
-    # ⑤ 可复现：正文 == 生成器输出，表头 == 从 ads 产物派生的期望值。
+    # ⑤ 可复现：正文 == 生成器输出，表头 == 从同家族 classical 产物派生的期望值。
     # ⚠️ 表头不能从**自身**取 —— 自引用的话，改表头也会被当成新期望、照样全绿
     #   （负样本实测踩过：改 `# mode:` 里的一个空格后前四型与我原版⑤型全绿）。
-    #   source / entries / extra 一律取自同一条命令生成的 mihomo-ads.yaml。
-    # 本型必须调生成器：它的目的就是「证明文件出自生成链」，与上面独立解析的语义型不冲突。
+    # 本型必须调生成器：目的是「证明文件出自生成链」，与上面独立解析的语义型不冲突。
     import importlib.util
     spec = importlib.util.spec_from_file_location(
         'convert_ruleset', root / 'skill' / 'scripts' / 'convert_ruleset.py')
     gen = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(gen)
-    entries = gen.mihomo_domain_entries(classical)
+    entries = gen.mihomo_domain_entries(rules)
 
-    ref_header = (root / PRODUCTS['ads']['mihomo']).read_text(encoding='utf-8')
+    ref_header = (root / PRODUCTS[fam]['mihomo']).read_text(encoding='utf-8')
 
     def _hdr(key):
         m = re.search(r'^# %s: (.*)$' % key, ref_header, re.M)
@@ -1651,12 +1664,13 @@ def seg_mihomo_domain(root, rep):
 
     src, extra, extra_white = _hdr('source'), _hdr('extra'), _hdr('extra-white')
     ok_hdr = rep.judge(bool(src), 'domain',
-                       'ads 产物表头含 # source（可派生期望表头）' if src else
-                       'ads 产物表头缺 # source，无法派生期望表头',
-                       '表头派生源是 mihomo-ads.yaml 的同名字段')
+                       tag + 'classical 产物表头含 # source（可派生期望表头）' if src else
+                       tag + 'classical 产物表头缺 # source，无法派生期望表头',
+                       '表头派生源是 %s 的同名字段' % PRODUCTS[fam]['mihomo'])
     if ok_hdr:
         expect_header = ('# auto-converted by adblock-ruleset-port\n'
-                         '# source: %s\n# mode: suffix\n# entries: %d\n' % (src, len(entries)))
+                         '# source: %s\n# mode: %s\n# entries: %d\n'
+                         % (src, 'suffix' if fam == 'ads' else 'exact', len(entries)))
         if extra:
             expect_header += '# extra: %s\n' % extra
         if extra_white:
@@ -1664,16 +1678,17 @@ def seg_mihomo_domain(root, rep):
         expect_yaml = expect_header + gen.mihomo_domain_yaml('', entries)
         cur_yaml = yaml_path.read_text(encoding='utf-8')
         rep.judge(cur_yaml == expect_yaml, 'domain',
-                  'domain yaml == 生成链输出（含表头，逐字节）' if cur_yaml == expect_yaml else
-                  'domain yaml 与生成链输出不一致（表头或正文被手改 / 改了源头没重跑）',
+                  tag + 'domain yaml == 生成链输出（含表头，逐字节）'
+                  if cur_yaml == expect_yaml else
+                  tag + 'domain yaml 与生成链输出不一致（表头或正文被手改 / 改了源头没重跑）',
                   '修法：bash skill/scripts/regen.sh')
 
     import compression.zstd as _zstd
     cur_raw = _zstd.decompress(mrs_path.read_bytes())
     expect_raw = _zstd.decompress(gen.mihomo_mrs(entries))
     rep.judge(cur_raw == expect_raw, 'domain',
-              'mrs 解压后 == 生成链输出（压缩器版本无关）' if cur_raw == expect_raw else
-              'mrs 解压后与生成链输出不一致',
+              tag + 'mrs 解压后 == 生成链输出（压缩器版本无关）' if cur_raw == expect_raw else
+              tag + 'mrs 解压后与生成链输出不一致',
               '修法：bash skill/scripts/regen.sh')
 
 

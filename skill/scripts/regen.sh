@@ -34,7 +34,8 @@ echo "== 1/4 direct 放行清单（上游白名单 → 瘦身 → 三平台）==
     --guard-against-fixed blacklist.txt \
     --guard-against-wild blacklist_wildcard.txt \
     --slim-report WHITELIST-SLIM.md \
-    --extra-white custom-direct.list
+    --extra-white custom-direct.list \
+    --mihomo-domain
 
 echo
 echo "== 2/4 ads 域名集（三支路合成）+ 重叠清单 =="
@@ -83,6 +84,6 @@ echo "== 4/4 闸门（三层）=="
 
 echo
 echo "✅ 全部通过。产物：mihomo-ads.yaml / surge-ads.list / sing-box-ads.json"
-echo "                  mihomo-ads-domain.yaml / mihomo-ads-domain.mrs（domain 行为，可选）"
+echo "                  mihomo-ads-domain.{yaml,mrs} + mihomo-direct-domain.{yaml,mrs}（domain 行为，可选）"
 echo "                  mihomo-direct.yaml / surge-direct.list / sing-box-direct.json"
-echo "                  mihomo-ai.yaml / surge-ai.list（Egern 复用 Surge 格式）"
+echo "                  mihomo-ai.yaml / surge-ai.list（Egern 复用 Surge 格式；AI 含 KEYWORD/REGEX，只能 classical）"

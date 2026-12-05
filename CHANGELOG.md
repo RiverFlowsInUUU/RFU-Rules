@@ -13,11 +13,19 @@
 
 **新增产物**
 
-- `mihomo-ads-domain.yaml`（241,877 B）：`behavior: domain`，可读，无版本要求。
-- `mihomo-ads-domain.mrs`（82,956 B，约为 classical 那份的 1/4）：MRSv1 二进制，需 mihomo v1.18.7+。
-- 两条都由 `convert_ruleset.py --mihomo-domain` 产出，`regen.sh` 的 ads 线固定开启。
+- `ads` 与 `direct` 两条线各一对：`-domain.yaml`（可读、无版本要求）+ `-domain.mrs`（MRSv1 二进制，需 mihomo v1.18.7+；ads 那份 82,956 B，约为 classical 的 1/4）。
+- 两条都由 `convert_ruleset.py --mihomo-domain` 产出，`regen.sh` 的**两条线**都开着。
 - **老地址不动**：`mihomo-ads.yaml` 仍是默认，classical 行为照旧。`direct` 不提供该形态
   （50 条精确放行，换算法无收益，且它是「更具体的先命中」这条顺序保护的承载者）。
+
+**两条线都开，AI / Claude 不开**
+
+- `direct` 同样出 `mihomo-direct-domain.yaml` / `.mrs`（43 精确 + 7 后缀，domain 行为可完整表达）。
+  精确条目在 domain 行为下必须写成裸域名，第 14 段为此专设一型「精确条目的子域不得被放行」
+  —— 白名单放大子域等于整族放行，比黑名单漏拦更贵。
+- AI（328 条：**9 KEYWORD + 1 URL-REGEX**）与 Claude（53 条：**6 KEYWORD + 1 IP-ASN +
+  5 IP-CIDR + 2 IP-CIDR6**）转不了：`format: mrs` 只支持 `domain` / `ipcidr`，这两条线必须 classical。
+  强行只取域名部分会让这 24 条失效、AI 域名漏进 Final 组 —— 是降级不是补齐。
 
 **实现要点（三个坑）**
 

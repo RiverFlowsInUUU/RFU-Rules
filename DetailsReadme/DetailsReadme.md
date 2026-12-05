@@ -69,6 +69,8 @@ A 8480  +  B 1392  +  C 3815
 | mihomo / OpenClash | `mihomo-ads-domain.yaml` | `domain` | 同 ads | 拦截（可选形态） |
 | mihomo / OpenClash | `mihomo-ads-domain.mrs` | `domain` + `mrs` | 同 ads | 拦截（可选形态，二进制） |
 | mihomo / OpenClash | `mihomo-direct.yaml` | `classical` | 50 | 放行 |
+| mihomo / OpenClash | `mihomo-direct-domain.yaml` | `domain` | 同 direct | 放行（可选形态） |
+| mihomo / OpenClash | `mihomo-direct-domain.mrs` | `domain` + `mrs` | 同 direct | 放行（可选形态，二进制） |
 | Surge / Egern | `surge-ads.list` | `RULE-SET` / `rule_set` | 8638 | 拦截 |
 | Surge / Egern | `surge-direct.list` | `RULE-SET` / `rule_set` | 50 | 放行 |
 | sing-box | `sing-box-ads.json` | `source` | 8638 | 拦截 |
@@ -234,7 +236,7 @@ RFU-Rules/
 | 11 | 表格内 emoji 宽度一致（带 `U+FE0F` 的会占两格、导致该行错位） |
 | 12 | `OVERLAP.md` 与当前产物一致 —— 独立复算重叠集合，摘要五项 + 逐条清单都要对上 |
 | 13 | 仓内「第 N 段」引用 == 真实段标 —— 段号是手写常量，已四次随拆分漂移 |
-| 14 | mihomo `domain` 形态（`-domain.yaml` / `.mrs`）与 `classical` 主机集等价 —— 逐条比对 + mrs 独立解析后三向取值（条目命中 / 子域命中 / 伪域名不命中）+ 可复现（正文出自生成器、表头由 `ads` 产物派生，防手写等价文件） |
+| 14 | mihomo `domain` 形态（`ads` / `direct` 各一对 `-domain.yaml` / `.mrs`）与 `classical` 主机集等价 —— 逐条比对 + mrs 独立解析后三向取值（条目命中 / 子域命中 / 伪域名不命中）+ 精确条目的子域不得放行（`direct` 侧）+ 可复现（正文出自生成器、表头由同家族产物派生，防手写等价文件） |
 
 🔒 **6b 段为什么重要**：它挡的是「有人手改了 `upstream/` 里的文件」。手改上游等于悄悄换了合并基线，而第 6 段只会照着被改过的源重跑 —— 照样全绿。所以快照完整性必须单独校验。
 

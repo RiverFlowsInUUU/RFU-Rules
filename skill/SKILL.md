@@ -121,25 +121,38 @@ bash skill/scripts/regen.sh --build  # 只重建，不跑闸门
 
 ## mihomo 的双形态（domain / mrs）
 
-同一个 `ads` 名单出三份 mihomo 产物：
+`ads` 与 `direct` 两条线各出三份 mihomo 产物：
 
-| 文件 | behavior | format | 匹配算法 | 谁用 |
-|---|---|---|---|---|
-| `mihomo-ads.yaml` | `classical` | `yaml` | 逐条线性遍历（每条连接最多 8638 次比较） | 默认地址，任何版本 |
-| `mihomo-ads-domain.yaml` | `domain` | `yaml` | 前缀树查表 | 想要 trie 又不想装新版内核 |
-| `mihomo-ads-domain.mrs` | `domain` | `mrs` | 同上，加载更快、体积约 1/5 | 弱设备、要压匹配开销 |
+| 线 | 默认（classical） | domain + yaml | domain + mrs |
+|---|---|---|---|
+| `ads` | `mihomo-ads.yaml` | `mihomo-ads-domain.yaml` | `mihomo-ads-domain.mrs` |
+| `direct` | `mihomo-direct.yaml` | `mihomo-direct-domain.yaml` | `mihomo-direct-domain.mrs` |
 
-`--mihomo-domain` 是 `convert_ruleset.py` 的开关，`regen.sh` 的 ads 线固定开启。
+匹配算法差别：classical 逐条线性遍历（ads 是 8638 条 / 每条连接），domain 是前缀树查表。
+名单相同、命中相同。
+
+`--mihomo-domain` 是 `convert_ruleset.py` 的开关，`regen.sh` 的**两条线都开着**。
 
 ⚠️ **三条硬约束**
 
-1. 只对**纯 `DOMAIN-SUFFIX` / `DOMAIN`** 的集子可用。含 `DOMAIN-REGEX` / `DOMAIN-KEYWORD` 时 `mihomo_domain_entries()` 返回 `None`、产物自动跳过 —— AI 与 Claude 两条线因此不带 domain 形态，别去「补齐」。
-2. 条目必须渲染成 clash 通配写法：`DOMAIN-SUFFIX,x` → `+.x`。**写成裸 `x` 是精确匹配、子域全漏**；留着 `DOMAIN-SUFFIX,x` 整串则被当非法域名**静默丢弃**（mihomo 只打一条 warn）。这是唯一「全绿但全不匹配」的死法，第 14 段②型专门守它。
-3. mrs 是二进制，没有注释空间：来源/条数/extra 只存在于 `-domain.yaml`。所以那份 yaml 不能删 —— 它既是可读载体，也是第 14 段比对的基准。
+1. 只对**纯 `DOMAIN-SUFFIX` / `DOMAIN`** 的集子可用。含 `DOMAIN-REGEX` / `DOMAIN-KEYWORD` / `IP-CIDR` 时 `mihomo_domain_entries()` 返回 `None`、产物自动跳过。
+2. 条目必须渲染成 clash 通配写法：`DOMAIN-SUFFIX,x` → `+.x`，`DOMAIN,x` → 裸 `x`。**裸 `x` 是精确匹配**，写错方向有两个反面：把 `DOMAIN-SUFFIX` 写成裸域名 = 子域全漏；把 `DOMAIN` 写成 `+.` = 整族放行。留 `DOMAIN-SUFFIX,x` 整串则被当非法域名**静默丢弃**。第 14 段②④两型守这两个方向，其中 `direct` 侧专门断言「精确条目的子域不被放行」。
+3. mrs 是二进制，没有注释空间：来源/条数/extra 只存在于 `-domain.yaml`。所以那两份 yaml 不能删 —— 既是可读载体，也是第 14 段比对的基准。
 
-mrs 编码器同样在 `convert_ruleset.py`，**纯标准库**（Python 3.14 的 `compression.zstd`，PEP 784），不调 `mihomo convert-ruleset`，以维持「构建不联网、不依赖外部二进制」。字节布局照 `rules/provider/mrs_converter.go` 与 `component/trie/domain_set_bin.go` 复刻，实测 8638 条解压后与官方 CLI 输出**逐字节相同**。
+### AI / Claude 为什么不带这个形态
 
-⚠️ **`clash -t` 对 mrs 不可信**：截断甚至空文件都能打出 `test is successful`（provider 是惰性加载的）。所以第 14 段自己解压、解析、三向查询，不拿内核校验当兜底。
+mrs 的官方约束：`format: mrs` 只支持 `behavior: domain` / `ipcidr`，classical 序列化不了。而这两条线**必须是 classical**：
+
+| 文件 | 条数 | 组成 | 装不下 |
+|---|---|---|---|
+| `mihomo-ai.yaml` | 328 | 277 后缀 + 41 精确 + **9 KEYWORD + 1 URL-REGEX** | 10 条 |
+| `claude-anthropic.yaml` | 53 | 30 后缀 + 9 精确 + **6 KEYWORD + 1 IP-ASN + 5 IP-CIDR + 2 IP-CIDR6** | 14 条 |
+
+这 24 条是刻意留的（`-pa.googleapis.com` 兜动态命名空间、`googleapis.com` 宽后缀被收窄、Claude 的 IP-CIDR 是出口兜底）。强行只转域名部分 = 让这 24 条失效，ChatGPT / Gemini / Claude 会漏进 Final 组 —— **那是降级，不是补齐**。要真做，得把它拆成 domain + classical 两份 provider 并让用户引用两条规则，收益（328 条 + 53 条本来就便宜）不抵复杂度。
+
+mrs 编码器在 `convert_ruleset.py`，**纯标准库**（Python 3.14 的 `compression.zstd`，PEP 784；老版本退 `zstandard`），不调 `mihomo convert-ruleset`，以维持「构建不联网、不依赖外部二进制」。字节布局照 `rules/provider/mrs_converter.go` 与 `component/trie/domain_set_bin.go` 复刻，实测 8638 条解压后与官方 CLI 输出**逐字节相同**。
+
+⚠️ **`clash -t` 对 mrs 不可信**：截断甚至空文件都能打出 `test is successful`（provider 是惰性加载的）。所以第 14 段自己解压、解析、查询，不拿内核校验当兜底。
 
 ## 加一个新平台（客户端）
 
