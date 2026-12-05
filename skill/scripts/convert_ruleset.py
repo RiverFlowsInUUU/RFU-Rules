@@ -79,6 +79,7 @@ import collections
 import json
 import pathlib
 import re
+import struct
 
 
 def read_text(src):
@@ -168,6 +169,175 @@ def mihomo_yaml(header, rules):
     单引号内只需把 ' 写成 ''。
     """
     body = ''.join("  - '%s'\n" % r.replace("'", "''") for r in rules)
+    return header + 'payload:\n' + body
+
+
+# --------------------------------------------------------------- mihomo domain / mrs
+#
+# mihomo 的 rule-provider 有三种 behavior，匹配算法完全不同
+# (rules/provider/{domain,classical}_strategy.go):
+#   classical —— payload 每行解析成一条独立 Rule，Match 里**线性遍历**全部条目；
+#   domain    —— 加载时构建 LOUDS 前缀树，Match 是一次前缀树查表。
+# 本仓拦截集是纯 DOMAIN-SUFFIX(SKILL.md 七条构建规矩 #3),正好能用后者:
+# 8638 条在 classical 下是"每连接最多 8638 次接口派发 + HasSuffix",在 domain 下是
+# "按标签深度下沉"。代价只有产物多两份。
+#
+# domain 行为的 payload 用 clash 通配语法,与 classical 的映射:
+#   DOMAIN-SUFFIX,x -> '+.x'  (x 自身 + 全部子域, 见官方 rule-providers/content)
+#   DOMAIN,x        -> 'x'    (仅精确)
+# ⚠️ 用裸 'x' 表达 DOMAIN-SUFFIX 是**静默失效**:那是精确匹配,子域全漏。
+#   所以下面只认这两个前缀;DOMAIN-REGEX / DOMAIN-KEYWORD 一律返回 None 让调用方
+#   跳过 —— domain 行为承载不了它们(mihomo 的 Insert 会当非法域名丢掉,只打一条 warn)。
+
+MRS_MAGIC = b'MRS\x01'
+MRS_BEHAVIOR_DOMAIN = 0     # constant/provider/interface.go: Domain.Byte() == 0
+MRS_ZSTD_LEVEL = 10         # 固定压缩级别,产物可复现的前提
+
+
+def mihomo_domain_entries(rules):
+    """classical 规则行 -> domain 条目。承载不了的类型返回 None(要跳过,不要降级)。"""
+    out = []
+    for r in rules:
+        kind, _, payload = r.partition(',')
+        if kind == 'DOMAIN-SUFFIX':
+            out.append('+.' + payload)
+        elif kind == 'DOMAIN':
+            out.append(payload)
+        else:
+            return None
+    return out
+
+
+def _mrs_setbit(bitmap, i, v):
+    while i >> 6 >= len(bitmap):
+        bitmap.append(0)
+    bitmap[i >> 6] |= v << (i & 63)
+
+
+def _mrs_build_keys(entries):
+    """domain 条目 -> 内部键(逐段反序,'+' 标记子域),同时返回 count。
+
+    复刻 component/trie/domain_set.go 的 DomainSetBuilder.Insert:
+    '+.x.com' 先插 'x.com'(精确)再插 '+.x.com'(子域),所以一条 '+.' 条目在内部
+    是两条键;'.x.com'(仅子域)与 '+.x.com' 拆出来的后半条同形。
+    """
+    keys = []
+
+    def push(parts):
+        parts = list(parts)
+        if parts[0] == '':              # dotWildcard: '.x.com' 的首段
+            parts[0] = '+'
+        keys.append(''.join(reversed('.'.join(parts))))
+
+    count = 0
+    for e in entries:
+        if '/' in e:                    # mihomo 同样拒收含 '/' 的条目
+            continue
+        parts = e.lower().split('.')
+        if parts[0] == '+':             # '+.x.com': 精确那条 + 子域那条
+            push(parts[1:])
+            push(parts)
+        else:
+            push(parts)
+        count += 1
+    return keys, count
+
+
+def _mrs_domain_set(keys):
+    """内部键 -> domain_set bin(LOUDS)。
+
+    复刻 component/trie/domain_set.go 的 buildDomainSet 与 domain_set_bin.go 的
+    WriteBin: version(1B) | leaves(int64 n + n*uint64) | labelBitmap(同) | labels(int64 n + bytes)。
+    ranks/selects 是 ReadDomainSetBin 读完 init() 现算的,不进文件。
+    """
+    keys = sorted(keys)
+    uniq = []
+    for k in keys:
+        if not uniq or uniq[-1] != k:
+            uniq.append(k)
+    keys = uniq
+
+    leaves, label_bitmap, labels = [], [], bytearray()
+    label_idx = node_id = col = 0
+    queue = [(0, len(keys))]
+    nxt = []
+    while queue:
+        for start, end in queue:
+            if col == len(keys[start]):         # 该键在这一列已消费完 => 叶子
+                _mrs_setbit(leaves, node_id, 1)
+                start += 1
+            j = start
+            while j < end:                      # 同列连续同字符 = 同一条边
+                frm = j
+                while j < end and keys[j][col] == keys[frm][col]:
+                    j += 1
+                nxt.append((frm, j))
+                labels.append(ord(keys[frm][col]))
+                _mrs_setbit(label_bitmap, label_idx, 0)
+                label_idx += 1
+            _mrs_setbit(label_bitmap, label_idx, 1)      # 节点结束位
+            label_idx += 1
+            node_id += 1
+        queue, nxt = nxt, []
+        col += 1
+
+    buf = bytearray([1])
+    buf += struct.pack('>q', len(leaves))
+    for v in leaves:
+        buf += struct.pack('>Q', v)
+    buf += struct.pack('>q', len(label_bitmap))
+    for v in label_bitmap:
+        buf += struct.pack('>Q', v)
+    buf += struct.pack('>q', len(labels))
+    buf += bytes(labels)
+    return bytes(buf)
+
+
+def mihomo_mrs(entries):
+    """domain 条目 -> MRSv1 字节流。
+
+    外壳(rules/provider/mrs_converter.go 的 ConvertToMrs):
+      zstd( magic | behavior | count | extra_len | extra | domain_set bin )
+    extra 是内核预留区,本仓写 0 —— 与 `mihomo convert-ruleset domain yaml` 的输出
+    在解压后逐字节一致(实测 8638 条两次都是 105140 B),换最大兼容性。
+    """
+    keys, count = _mrs_build_keys(entries)
+    if not count:
+        raise ValueError('empty rule')
+    body = bytearray(MRS_MAGIC)
+    body.append(MRS_BEHAVIOR_DOMAIN)
+    body += struct.pack('>q', count)
+    body += struct.pack('>q', 0)                # extra 长度
+    body += _mrs_domain_set(keys)
+    return _zstd_compress(bytes(body))
+
+
+def _zstd_compress(data):
+    """zstd 压缩：优先标准库（Python 3.14+，PEP 784），退到第三方 zstandard。
+
+    压缩器只影响压缩流字节，不影响解压后的内容；第 14 段比对的是**解压结果**，
+    所以两种实现产出的文件语义等价，CI 与本地可以各跑各的。
+    """
+    try:
+        import compression.zstd as zstd          # 3.14+ 标准库
+        return zstd.compress(data, MRS_ZSTD_LEVEL)
+    except ImportError:
+        pass
+    try:
+        import zstandard                         # 老版本 Python 的退路
+    except ImportError:
+        raise SystemExit('!! --mihomo-domain 需要 zstd：Python 3.14+ 的 compression.zstd，'
+                         '或 pip install zstandard')
+    return zstandard.ZstdCompressor(level=MRS_ZSTD_LEVEL).compress(data)
+
+
+def mihomo_domain_yaml(header, entries):
+    """把 domain 条目包成 mihomo rule-provider 的 YAML(behavior: domain)。
+
+    表头沿用 classical 那份:那是给人看的溯源信息(来源/模式/条数)。mrs 是二进制,
+    装不下注释,所以这一份是 domain 形态里**唯一可读**的载体。
+    """
+    body = ''.join("  - '%s'\n" % e.replace("'", "''") for e in entries)
     return header + 'payload:\n' + body
 
 
@@ -281,6 +451,12 @@ def main():
                          'repo=mihomo-<tag>.yaml / surge-<tag>.list (与已托管仓库的文件名一致, 便于直接覆盖)')
     ap.add_argument('--mode', choices=['suffix', 'exact'], default='suffix',
                     help='普通条目的匹配语义; 黑名单用 suffix, 白名单用 exact')
+    ap.add_argument('--mihomo-domain', action='store_true',
+                    help='额外产出 mihomo domain 形态两份: mihomo-<tag>-domain.yaml'
+                         '(behavior: domain)与 mihomo-<tag>.mrs(MRSv1)。'
+                         '仅当全部条目都是 DOMAIN-SUFFIX/DOMAIN 时生成; 含 REGEX 等类型'
+                         'domain 行为承载不了, 自动跳过并告警。'
+                         '适用条件: 目标内核 mihomo v1.18.7+(mrs)/任意支持 domain 行为的版本(yaml)')
     ap.add_argument('--extra', nargs='*',
                     help='手工追加的域名文件(相对 cwd, 或相对 --src 目录)。'
                          '内容并入条目池末尾, 参与后续 guard 过滤。'
@@ -431,15 +607,32 @@ def main():
         (names[1], header + '\n'.join(surge_ruleset) + '\n', len(surge_ruleset)),
         (names[2], sb_text, sb_total),
     ]
-    for name, text, n in outputs:
+
+    # mihomo 的第二种形态(behavior: domain / format: yaml + mrs)。
+    # 文件名自带 behavior 与 format, 不随 --naming 变 —— 它不替代上面任何一份,
+    # 是给「同一个名单、换匹配算法」的用户多一个地址。
+    if args.mihomo_domain:
+        domain_entries = mihomo_domain_entries(mihomo_classical)
+        if domain_entries is None:
+            print('!! --mihomo-domain 跳过: 条目含 DOMAIN-REGEX 等 domain 行为无法表达的类型')
+        else:
+            outputs.append(('mihomo-%s-domain.yaml' % args.tag,
+                            mihomo_domain_yaml(header, domain_entries), len(domain_entries)))
+            outputs.append(('mihomo-%s-domain.mrs' % args.tag,
+                            mihomo_mrs(domain_entries), len(domain_entries)))
+
+    for name, payload, n in outputs:
         # newline='' 关掉 Python 的通用换行转换 —— 否则 write_text 会把 \n
         # 按平台写成 os.linesep：Windows 出 CRLF、Linux 出 LF，**同一脚本
         # 跨平台产出不同字节**，产物在 CI（Linux）上重跑必然与 Windows
         # 提交的版本不一致。显式钉死 LF，产出才可复现。
         # （实测 2026-10-04：仓库内 mihomo / Surge 四份产物原为 CRLF、
         #   sing-box 两份为 LF，正是该转换造成的分裂；CI 第 6 段当场判负。）
-        (out / name).write_text(text, encoding='utf-8', newline='')
-        print('  %-32s %6d 行' % (name, n))
+        if isinstance(payload, bytes):
+            (out / name).write_bytes(payload)       # mrs: 二进制，无换行概念
+        else:
+            (out / name).write_text(payload, encoding='utf-8', newline='')
+        print('  %-32s %6d %s' % (name, n, '条(二进制)' if isinstance(payload, bytes) else '行'))
 
     print('\n分类: exact=%d suffix=%d glob=%d url=%d (其中 %d 条 URL 已还原为 host)'
           % (counter['exact'], counter['suffix'], counter['glob'], counter['url'], len(recovered)))

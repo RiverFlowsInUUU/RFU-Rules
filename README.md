@@ -30,6 +30,7 @@
 | <div align="center">客户端</div> | <div align="center">🚫 拦截规则集</div> | <div align="center">✅ 放行规则集</div> |
 |:--|:--|:--|
 | **mihomo** / OpenClash | [`mihomo-ads.yaml`](https://raw.githubusercontent.com/RiverFlowsInUUU/RFU-Rules/main/mihomo-ads.yaml) `8638` | [`mihomo-direct.yaml`](https://raw.githubusercontent.com/RiverFlowsInUUU/RFU-Rules/main/mihomo-direct.yaml) `50` |
+| **mihomo**（`domain` 行为 · 可选） | [`mihomo-ads-domain.yaml`](https://raw.githubusercontent.com/RiverFlowsInUUU/RFU-Rules/main/mihomo-ads-domain.yaml) · [`mihomo-ads-domain.mrs`](https://raw.githubusercontent.com/RiverFlowsInUUU/RFU-Rules/main/mihomo-ads-domain.mrs) | 同上 |
 | **Surge** / **Egern** | [`surge-ads.list`](https://raw.githubusercontent.com/RiverFlowsInUUU/RFU-Rules/main/surge-ads.list) `8638` | [`surge-direct.list`](https://raw.githubusercontent.com/RiverFlowsInUUU/RFU-Rules/main/surge-direct.list) `50` |
 | **sing-box** | [`sing-box-ads.json`](https://raw.githubusercontent.com/RiverFlowsInUUU/RFU-Rules/main/sing-box-ads.json) `8638` | [`sing-box-direct.json`](https://raw.githubusercontent.com/RiverFlowsInUUU/RFU-Rules/main/sing-box-direct.json) `50` |
 
@@ -117,7 +118,45 @@ uci set openclash.config.china_ip_route='0' && uci commit openclash
 </details>
 
 <details>
-<summary>🔶 <b>Surge</b></summary>
+<summary>🔷 <b>mihomo / OpenClash</b>（第二种形态：<code>domain</code> 行为 · <code>mrs</code>）</summary>
+
+同一份名单、换匹配算法：`behavior: classical` 把 payload 逐条解析成规则、匹配时**线性遍历**；
+`behavior: domain` 在加载时建前缀树，匹配是按标签下沉的一次查表。命中结果完全一致，
+差别只在每连接的成本 —— 前者最坏要走满 8638 次比较，后者是几次查表。ARM 四核 / 1GB 内存
+这一档的软路由能看出 CPU 曲线差别，强机上看不出。
+
+```yaml
+rule-providers:
+  rfu-ads-domain:
+    type: http
+    behavior: domain
+    format: mrs      # 也可用 yaml；mrs 体积更小、加载更快，需要 mihomo v1.18.7+
+    url: "https://raw.githubusercontent.com/RiverFlowsInUUU/RFU-Rules/main/mihomo-ads-domain.mrs"
+    path: ./rule_provider/rfu-ads-domain.mrs
+    interval: 604800
+```
+
+- 条目数与 [`mihomo-ads.yaml`](https://raw.githubusercontent.com/RiverFlowsInUUU/RFU-Rules/main/mihomo-ads.yaml) **逐条等价**，是同一名单的两种序列化。可读的那份是 `mihomo-ads-domain.yaml`，紧凑的那份是 `.mrs`；选其一即可。
+- `mihomo-direct.yaml` 没有对应形态 —— 50 条精确放行换算法没有收益，而它是「更具体的先命中」这条顺序保护的承载者，动它风险大于收益。
+- **老地址不变**：`mihomo-ads.yaml` 仍是默认，classical 行为照旧可用。
+
+> [!NOTE]
+> 上面那条 IMPORTANT 说的是**规则层**拦截的前提 —— 大陆 IP 不进内核，`RULE-SET,rfu-ads,REJECT` 就轮不到评估。mihomo 还能把拦截放到 **DNS 应答层**，那一层不受绕行影响：
+
+```yaml
+dns:
+  fake-ip-filter:
+    - "rule-set:rfu-ads"                  # 广告域名不返回 fake-ip
+  nameserver-policy:
+    "rule-set:rfu-ads": rcode://success   # 直接回空回答（NOERROR、无记录）
+    "rule-set:private,cn": *doh_cn        # ← 必须排在广告那条之后
+```
+
+`rcode://success` 在 DNS 应答阶段就把域名拒掉 —— 客户端拿不到地址、连不上，与「流量进不进内核」无关。所以「开绕过大陆 + 保留去广告」是成立的，前提是拦截写在 DNS 层而不是规则层。
+
+⚠️ `nameserver-policy` 是**顺序匹配**，广告那条必须排在 `cn` 兜底之前。顺序颠倒后大陆广告域名会先被 `cn` 解析掉，现象与「广告突然变多」一模一样，很难归因。
+
+</details>
 
 ```
 [Rule]
@@ -181,6 +220,7 @@ DNS 层拒答（可选）与组名改法见[详情](DetailsReadme/DetailsReadme.
 | 🚫 拦截 | **8638 条** | 广告 · 统计 · 隐私采集（含设备遥测） · PCDN；灰产在构建时就被排除 |
 | ✅ 放行 | **50 条** | 43 条精确 + 7 条后缀（含 6 条手工补充） |
 | 🧩 同源 | 四端逐条等价 | 换客户端不换名单 |
+| ⚡ 双形态 | `classical` / `domain` | mihomo 多一种匹配算法可选：同一名单、逐条等价，只是查询从线性扫变成前缀树 |
 | 🪶 轻量 | 纯域名后缀 | 无通配 · 无正则 · 无 IP，软路由与手机都跑得动 |
 | 📌 上游快照 | jinx 钉死 `3.2.3` · 其余每周刷新 | 构建只读快照，定时工作流自动更新 |
 
@@ -190,7 +230,7 @@ DNS 层拒答（可选）与组名改法见[详情](DetailsReadme/DetailsReadme.
 |:--|:--|
 | 📘 [`DetailsReadme`](DetailsReadme/DetailsReadme.md) | 数据从哪来 · 为何这么取舍 · 转换原理 · 一致性保证 |
 | 🧪 [`skill/SKILL.md`](skill/SKILL.md) | 构建链 · 断言口径 · 加新源流程 |
-| 🔨 想本地构建？ | `bash skill/scripts/regen.sh` —— 一条命令重跑八份产物（含 AI 两份）+ 三层闸门（Windows 需 Git Bash 或 WSL） |
+| 🔨 想本地构建？ | `bash skill/scripts/regen.sh` —— 一条命令重跑全部产物（含 AI 两份、mihomo domain 形态两份）+ 三层闸门（Windows 需 Git Bash 或 WSL） |
 | 🧷 [`OVERLAP.md`](OVERLAP.md) · [`WHITELIST-SLIM.md`](WHITELIST-SLIM.md) | 重叠清单 · 瘦身留痕（构建生成，CI 校验） |
 | 📄 [`NOTICE.md`](NOTICE.md) | 来源与使用条件（数据 vs 脚本分开授权） |
 | 📅 [`CHANGELOG.md`](CHANGELOG.md) | 变动记录 |

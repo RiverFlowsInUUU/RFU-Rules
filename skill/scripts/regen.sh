@@ -44,14 +44,18 @@ echo "== 2/4 ads 域名集（三支路合成）+ 重叠清单 =="
 "$PY" skill/scripts/build_ads.py --overlap OVERLAP.md
 
 echo
-echo "== 3/4 ads 产物（→ mihomo / Surge / sing-box）=="
+echo "== 3/4 ads 产物（→ mihomo classical / mihomo domain+mrs / Surge / sing-box）=="
 # --label 决定产物表头 `# source:` 的文案。别让内部中间目录（build/ads）
 # 出现在用户会下载的文件里 —— 那对读者毫无意义。
+# --mihomo-domain 额外产两份 mihomo domain 形态（同一个名单换匹配算法：前缀树
+# 查表而非线性遍历），给要压匹配开销的 mihomo/OpenClash 用户；classical 那份
+# 仍是默认地址、不动，所以对现有订阅者零影响。
 "$PY" "$SK" --src build/ads --out . \
     --fixed ads-src.txt \
     --tag ads --mode suffix --naming repo \
     --label "$(cat build/ads/label.txt)" \
-    --extra custom-ads.list
+    --extra custom-ads.list \
+    --mihomo-domain
 
 echo
 echo "== 3.5/4 文档读数同步（构建器管产物，本步管读数，闸门随后独立复核）=="
@@ -79,5 +83,6 @@ echo "== 4/4 闸门（三层）=="
 
 echo
 echo "✅ 全部通过。产物：mihomo-ads.yaml / surge-ads.list / sing-box-ads.json"
+echo "                  mihomo-ads-domain.yaml / mihomo-ads-domain.mrs（domain 行为，可选）"
 echo "                  mihomo-direct.yaml / surge-direct.list / sing-box-direct.json"
 echo "                  mihomo-ai.yaml / surge-ai.list（Egern 复用 Surge 格式）"

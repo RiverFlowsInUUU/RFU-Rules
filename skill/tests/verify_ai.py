@@ -2,11 +2,11 @@
 # -*- coding: utf-8 -*-
 """RFU-AI 清单的独立闸门（离线，不联网）。
 
-为什么不塞进 verify_products.py 的 16 段：那 16 段全部围绕 ads/direct 两组
+为什么不塞进 verify_products.py 的 17 段：那 17 段全部围绕 ads/direct 两组
 「纯域名 → 三平台等价」的产物族，而 AI 清单含 DOMAIN-KEYWORD 与 URL-REGEX，
 是 classical 语义、只有 mihomo / Surge(Egern) 两端，且由另一组上游快照驱动。
 硬并进去要改段号引用、段数声明、负样本计数与文档读数，收益为负。
-本闸门独立挂在 regen.sh 末尾与 ci.yml，与 16 段互不干扰。
+本闸门独立挂在 regen.sh 末尾与 ci.yml，与 17 段互不干扰。
 
 断言清单：
   1. ai_sources/ 快照与 MANIFEST.json 一致（复用 freeze_ai.py --check）
@@ -114,10 +114,14 @@ def main() -> int:
         return 2
 
     # 1. 上游快照未被手改
+    # ⚠️ 必须显式钉 utf-8：Windows 下 text=True 走 locale 编码（GBK），
+    #    子进程输出里的 0x85 字节会让 stdout 变成 None，下面 .strip() 直接 AttributeError。
     r = subprocess.run([sys.executable, str(ROOT / "skill/scripts/freeze_ai.py"), "--check"],
-                       capture_output=True, text=True, cwd=str(ROOT))
+                       capture_output=True, text=True, encoding='utf-8', errors='replace',
+                       cwd=str(ROOT))
+    out = (r.stdout or '').strip() or (r.stderr or '').strip()
     judge(r.returncode == 0, "AI 上游快照与 MANIFEST.json 一致",
-          "AI 上游快照校验失败：%s" % (r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr.strip()[:120]))
+          "AI 上游快照校验失败：%s" % (out.splitlines()[-1] if out else '（无输出）'))
 
     # 2. 产物存在
     judge(SURGE.stat().st_size > 0 and MIHOMO.stat().st_size > 0,
@@ -175,15 +179,18 @@ def main() -> int:
         s2, m2 = tmp / "surge-ai.list", tmp / "mihomo-ai.yaml"
         r1 = subprocess.run([sys.executable, str(ROOT / "skill/scripts/build_ai.py"),
                              "--src-dir", str(AI_DIR), "--out", str(s2)],
-                            capture_output=True, text=True, cwd=str(ROOT))
+                            capture_output=True, text=True, encoding='utf-8', errors='replace',
+                            cwd=str(ROOT))
         r2 = subprocess.run([sys.executable, str(ROOT / "skill/scripts/to_mihomo_ai.py"),
                              "--src", str(s2), "--out", str(m2)],
-                            capture_output=True, text=True, cwd=str(ROOT))
+                            capture_output=True, text=True, encoding='utf-8', errors='replace',
+                            cwd=str(ROOT))
         same = (r1.returncode == 0 and r2.returncode == 0 and s2.is_file() and m2.is_file()
                 and rules_from_surge(s2) == a and m2.read_text(encoding="utf-8") == MIHOMO.read_text(encoding="utf-8"))
         judge(same, "从 ai_sources/ 重跑生成链与仓内产物逐字一致",
               "产物不可复现（build_ai exit=%d / to_mihomo exit=%d）%s"
-              % (r1.returncode, r2.returncode, (r1.stdout + r1.stderr + r2.stdout + r2.stderr)[-200:]))
+              % (r1.returncode, r2.returncode,
+                 ((r1.stdout or '') + (r1.stderr or '') + (r2.stdout or '') + (r2.stderr or ''))[-200:]))
 
     for m in ok:
         print("  ✅", m)

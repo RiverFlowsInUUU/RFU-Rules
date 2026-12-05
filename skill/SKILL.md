@@ -1,6 +1,6 @@
 ---
 name: rfu-rules-maintain
-description: 维护 RFU-Rules 这份「中文广告 / 统计 / 隐私 / PCDN 域名规则集」—— 冻结上游快照、三支路合成、三平台产物生成、16 段一致性断言与负样本自测，以及加新源 / 加新平台 / 改文件名三类结构性改动的一次性全套清单。含跨平台规则语义映射（mihomo / Surge / Egern / sing-box）、白名单瘦身与顺序保护、Surge pre-matching 与 extended-matching 的硬约束、README 交付规范。触发词：RFU-Rules、规则集维护、加规则源、三支路合成、freeze_upstream、build_ads、convert_ruleset、DOMAIN-SUFFIX、rule-provider、RULE-SET、去广告规则仓库、白名单瘦身、快照冻结。
+description: 维护 RFU-Rules 这份「中文广告 / 统计 / 隐私 / PCDN 域名规则集」—— 冻结上游快照、三支路合成、三平台产物生成、17 段一致性断言与负样本自测，以及加新源 / 加新平台 / 改文件名三类结构性改动的一次性全套清单。含跨平台规则语义映射（mihomo / Surge / Egern / sing-box）、白名单瘦身与顺序保护、Surge pre-matching 与 extended-matching 的硬约束、README 交付规范。触发词：RFU-Rules、规则集维护、加规则源、三支路合成、freeze_upstream、build_ads、convert_ruleset、DOMAIN-SUFFIX、rule-provider、RULE-SET、去广告规则仓库、白名单瘦身、快照冻结。
 agent_created: true
 ---
 
@@ -17,7 +17,7 @@ agent_created: true
 | 仓库 | `RiverFlowsInUUU/RFU-Rules`（原名 `Jinx`） |
 | 性质 | **合成规则集** —— 三支路合并后裁剪 |
 | 上游 | 六个源全部落盘 `upstream/`，构建不联网；jinx 钉死 3.2.3，其余每周定时刷新 |
-| 产物 | 六份：三平台 × 拦截(`ads`) / 放行(`direct`) |
+| 产物 | 六份正式产物：三平台 × 拦截(`ads`) / 放行(`direct`)；另有两份 mihomo `domain` 形态（可选，见「mihomo 的双形态」一节） |
 | 现读数 | `ads 8638` / `direct 50` |
 
 ⚠️ **它不再是「上游的格式转换镜像」。** 2026-10-27 之前它只做格式转换、承诺「规则一条不增不减」；现在 `ads` 是三支路合成，与任何单一上游都不等长。这条承诺只对 `direct` 还成立。**改任何东西之前先分清你动的是哪一半。**
@@ -55,7 +55,8 @@ python skill/scripts/convert_ruleset.py --src upstream/jinx-3.2.3 --out . \
     --extra-white custom-direct.list
 python skill/scripts/convert_ruleset.py --src build/ads --out . \
     --fixed ads-src.txt --tag ads --mode suffix --naming repo \
-    --extra custom-ads.list
+    --extra custom-ads.list \
+    --mihomo-domain
 ```
 
 **日常等价于一条：**
@@ -117,6 +118,28 @@ bash skill/scripts/regen.sh --build  # 只重建，不跑闸门
 5. **加进 `freeze_upstream.py` 的 `SOURCES`**，跑一次重新冻结 + `regen.sh`，看漏斗数字与覆盖率断言。
 
 ⚠️ **别从 `full` 反筛。** 「从 24 万条里筛出中文广告域」没有权威判据：「中文广告域」不是字符属性，广告与功能同族（`cupid.iqiyi.com` 广告 / `c.uaa.iqiyi.com` 登录），粒度也不可从规则本身推。要么取源原件，要么加源。
+
+## mihomo 的双形态（domain / mrs）
+
+同一个 `ads` 名单出三份 mihomo 产物：
+
+| 文件 | behavior | format | 匹配算法 | 谁用 |
+|---|---|---|---|---|
+| `mihomo-ads.yaml` | `classical` | `yaml` | 逐条线性遍历（每条连接最多 8638 次比较） | 默认地址，任何版本 |
+| `mihomo-ads-domain.yaml` | `domain` | `yaml` | 前缀树查表 | 想要 trie 又不想装新版内核 |
+| `mihomo-ads-domain.mrs` | `domain` | `mrs` | 同上，加载更快、体积约 1/5 | 弱设备、要压匹配开销 |
+
+`--mihomo-domain` 是 `convert_ruleset.py` 的开关，`regen.sh` 的 ads 线固定开启。
+
+⚠️ **三条硬约束**
+
+1. 只对**纯 `DOMAIN-SUFFIX` / `DOMAIN`** 的集子可用。含 `DOMAIN-REGEX` / `DOMAIN-KEYWORD` 时 `mihomo_domain_entries()` 返回 `None`、产物自动跳过 —— AI 与 Claude 两条线因此不带 domain 形态，别去「补齐」。
+2. 条目必须渲染成 clash 通配写法：`DOMAIN-SUFFIX,x` → `+.x`。**写成裸 `x` 是精确匹配、子域全漏**；留着 `DOMAIN-SUFFIX,x` 整串则被当非法域名**静默丢弃**（mihomo 只打一条 warn）。这是唯一「全绿但全不匹配」的死法，第 14 段②型专门守它。
+3. mrs 是二进制，没有注释空间：来源/条数/extra 只存在于 `-domain.yaml`。所以那份 yaml 不能删 —— 它既是可读载体，也是第 14 段比对的基准。
+
+mrs 编码器同样在 `convert_ruleset.py`，**纯标准库**（Python 3.14 的 `compression.zstd`，PEP 784），不调 `mihomo convert-ruleset`，以维持「构建不联网、不依赖外部二进制」。字节布局照 `rules/provider/mrs_converter.go` 与 `component/trie/domain_set_bin.go` 复刻，实测 8638 条解压后与官方 CLI 输出**逐字节相同**。
+
+⚠️ **`clash -t` 对 mrs 不可信**：截断甚至空文件都能打出 `test is successful`（provider 是惰性加载的）。所以第 14 段自己解压、解析、三向查询，不拿内核校验当兜底。
 
 ## 加一个新平台（客户端）
 
@@ -250,12 +273,12 @@ RULE-SET,https://raw.githubusercontent.com/RiverFlowsInUUU/RFU-Rules/main/surge-
 ## 断言口径
 
 ```bash
-python skill/tests/verify_products.py      # 16 段，与 CI 同源
+python skill/tests/verify_products.py      # 17 段，与 CI 同源
 python skill/tests/selftest_negative.py    # 负样本：证明闸门本身能抓错
 ```
 
-16 段：产物存在 · 三格式条数一致 · **跨格式逐条语义等价** · 表头自述 · 文档条数 · **文档上游版本号** · **产物 == 生成链重跑** · **冻结快照自述 + sha256 完整性** · **瘦身留痕（WHITELIST-SLIM.md）== 独立复算** · `custom-*.list` 落盘 · 文案规范 · 行尾与 BOM · 平台清单齐备 · 表格 emoji 宽度 ·
-**`OVERLAP.md` 与产物一致** · **段号引用 == 真实段标**。
+17 段：产物存在 · 三格式条数一致 · **跨格式逐条语义等价** · 表头自述 · 文档条数 · **文档上游版本号** · **产物 == 生成链重跑** · **冻结快照自述 + sha256 完整性** · **瘦身留痕（WHITELIST-SLIM.md）== 独立复算** · `custom-*.list` 落盘 · 文案规范 · 行尾与 BOM · 平台清单齐备 · 表格 emoji 宽度 ·
+**`OVERLAP.md` 与产物一致** · **段号引用 == 真实段标** · **mihomo `domain` 形态 == classical 语义 + 出自生成链**。
 
 退出码四态：`0` 过 / `1` 判负 / `2` 环境不达标 / `3` SKIP。**SKIP 走独立码，不借 0 蒙混** —— 「未验证 ≠ 绿」。
 

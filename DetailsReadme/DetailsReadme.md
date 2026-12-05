@@ -66,6 +66,8 @@ A 8480  +  B 1392  +  C 3815
 | 客户端 | 文件 | 格式 | 条数 | 用途 |
 |:-------|:-----|:-----|-----:|:-----|
 | mihomo / OpenClash | `mihomo-ads.yaml` | `classical` | 8638 | 拦截 |
+| mihomo / OpenClash | `mihomo-ads-domain.yaml` | `domain` | 同 ads | 拦截（可选形态） |
+| mihomo / OpenClash | `mihomo-ads-domain.mrs` | `domain` + `mrs` | 同 ads | 拦截（可选形态，二进制） |
 | mihomo / OpenClash | `mihomo-direct.yaml` | `classical` | 50 | 放行 |
 | Surge / Egern | `surge-ads.list` | `RULE-SET` / `rule_set` | 8638 | 拦截 |
 | Surge / Egern | `surge-direct.list` | `RULE-SET` / `rule_set` | 50 | 放行 |
@@ -144,7 +146,7 @@ A 8480  +  B 1392  +  C 3815
 |:-:|:--|:--|
 | 1 | `skill/scripts/freeze_upstream.py` | `upstream/` 六个源 + `manifest.json`（sha256） |
 | 2 | `skill/scripts/build_ads.py` | `build/ads/ads-src.txt` + 审计（三支路合成） |
-| 3 | `skill/scripts/convert_ruleset.py` | 六份产物（三平台 × 拦截/放行） |
+| 3 | `skill/scripts/convert_ruleset.py` | 六份正式产物（三平台 × 拦截/放行）+ 两份 mihomo `domain` 形态（`--mihomo-domain`） |
 
 🔒 **构建不联网**：构建链第 3 步只读 `upstream/` 与 `build/`。上游要更新时，唯一允许联网的入口是 `freeze_upstream.py`，改动会留在 git diff 里可审计。这样「产物 == 生成链重跑」才是个能成立的断言，而不是对着远程源赌运气。
 
@@ -200,7 +202,7 @@ RFU-Rules/
 ├── 🏗️ build/           # 三支路合成的中间结果（gitignore，不入库；产物在根目录）
 ├── 🧪 skill/
 │   ├── 📄 scripts/     # freeze_upstream.py · build_ads.py · convert_ruleset.py · regen.sh
-│   └── ✅ tests/       # verify_products.py（16 段断言）· selftest_negative.py（负样本）
+│   └── ✅ tests/       # verify_products.py（17 段断言）· selftest_negative.py（负样本）
 ├── 🔁 .github/         # CI：每次提交自动跑上述两个脚本
 ├── 📐 .gitattributes   # 全仓文本 eol=lf（跨平台产物逐字节可复现）
 └── 📁 DetailsReadme/   # 本文档
@@ -212,7 +214,7 @@ RFU-Rules/
 
 ## ✅ 8 一致性保证与验收
 
-🧱 本仓对外承诺三条：**三端逐条等价、产物只能由生成链产出、条数与文档一致**。它由 `.github/workflows/ci.yml` 在每次 push / PR 自动校验，闸门是 [`skill/tests/verify_products.py`](../skill/tests/verify_products.py)（16 段）：
+🧱 本仓对外承诺三条：**三端逐条等价、产物只能由生成链产出、条数与文档一致**。它由 `.github/workflows/ci.yml` 在每次 push / PR 自动校验，闸门是 [`skill/tests/verify_products.py`](../skill/tests/verify_products.py)（17 段）：
 
 | 段 | 守什么 |
 |:-:|:-------|
@@ -232,6 +234,7 @@ RFU-Rules/
 | 11 | 表格内 emoji 宽度一致（带 `U+FE0F` 的会占两格、导致该行错位） |
 | 12 | `OVERLAP.md` 与当前产物一致 —— 独立复算重叠集合，摘要五项 + 逐条清单都要对上 |
 | 13 | 仓内「第 N 段」引用 == 真实段标 —— 段号是手写常量，已四次随拆分漂移 |
+| 14 | mihomo `domain` 形态（`-domain.yaml` / `.mrs`）与 `classical` 主机集等价 —— 逐条比对 + mrs 独立解析后三向取值（条目命中 / 子域命中 / 伪域名不命中）+ 可复现（正文出自生成器、表头由 `ads` 产物派生，防手写等价文件） |
 
 🔒 **6b 段为什么重要**：它挡的是「有人手改了 `upstream/` 里的文件」。手改上游等于悄悄换了合并基线，而第 6 段只会照着被改过的源重跑 —— 照样全绿。所以快照完整性必须单独校验。
 

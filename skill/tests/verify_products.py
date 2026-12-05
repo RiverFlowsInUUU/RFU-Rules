@@ -24,7 +24,7 @@ direct 仍由上游白名单瘦身而来。两者都只读 `upstream/`，**构�
   python skill/tests/verify_products.py          # 在仓根执行
   python skill/tests/verify_products.py --root . # 显式指定仓根
 
-断言清单（16 段，执行顺序）:
+断言清单（17 段，执行顺序）:
   1. 六份产物存在且非空
   2. 三格式条数一致（ads 三份互等 / direct 三份互等）
   3. 跨格式语义等价（归一化后逐条比对，不是只比条数）
@@ -54,9 +54,17 @@ direct 仍由上游白名单瘦身而来。两者都只读 `upstream/`，**构�
      四类都是手写常量、随演进漂移，此类失真已发生六次且前五次全靠外部审查抓出
      （v5 3.3 提议 · v6 2.1 补②型 · v7 收窄②型范围并对齐护栏 · v8 2.1 补③型
      · v9 P3 补④型——负样本计数 12→18→20→21 漂了三次，同一族手写常量）。
+ 14. mihomo domain 形态（mihomo-ads-domain.yaml / .mrs）与 classical 主机集等价 ——
+     ①两份产物存在非空；②domain 条目必须是 clash 通配写法（带 DOMAIN-SUFFIX 前缀的
+     会被 mihomo 静默丢弃，是该支路唯一「全绿但全不匹配」的死法）；③mrs 的 header
+     自述（behavior=Domain / count）与 yaml 一致；④三向取值：条目本身命中、条目子域
+     命中（'+.' 后缀语义）、随机伪域名与「xx.com 之于 x.com」的段边样本不命中；
+     ⑤可复现：正文 == 生成器输出、表头 == 从 ads 产物派生的期望值（证明文件出自生成链）。
+     ⚠️ 本段的 mrs 解析器与查询器照 mihomo 源码**独立重写**，不复用 convert_ruleset.py
+     的编码器 —— 否则两边同错也是绿。
 
 闸门自身可信度由 skill/tests/selftest_negative.py 保证：它在临时副本仓里
-制造 23 种典型错误，要求本脚本逐一判负 —— 防止闸门退化成「永远绿的空操作」。
+制造 26 种典型错误，要求本脚本逐一判负 —— 防止闸门退化成「永远绿的空操作」。
 其中每条负样本都经过「拆掉对应判据后必须翻红」的独立性反证，确保它是真的在
 测那一盘守卫，而不是靠另一次判负顺带被「抓到」。
 
@@ -1397,6 +1405,278 @@ def collect_counts(root):
     return counts
 
 
+# ---------------------------------------------------------------- 第 14 段
+#
+# mihomo 的第二形态：同一个 ads 名单，behavior 换成 domain（前缀树匹配，
+# rules/provider/domain_strategy.go 的 DomainSet.Has），format 给 yaml 与 mrs 两种。
+# classical 那份（线性遍历 8638 条）仍是默认地址，不动 —— 这一段守的是
+# 「新产物与老产物语义完全等价」，而不是「新产物更好」。
+#
+# ⚠️ 本段刻意**不复用** convert_ruleset.py 的写入函数与 mrs 编码器：
+#    判据若调用生成器，两边同错也是绿。这里的解析器与查询器都照 mihomo 源码
+#    独立重写（component/trie/domain_set.go 的 Has / domain_set_bin.go 的 ReadDomainSetBin），
+#    并用「正样本全 True + 负样本全 False + 子域必须命中」三向取值。
+DOMAIN_YAML = 'mihomo-ads-domain.yaml'
+DOMAIN_MRS = 'mihomo-ads-domain.mrs'
+
+
+class MrsDomainSet:
+    """MRSv1 读取 + 前缀树查询（照 mihomo 源码独立实现）。"""
+
+    def __init__(self, path):
+        import compression.zstd as zstd
+        raw = zstd.decompress(Path(path).read_bytes())
+        if raw[:4] != b'MRS\x01':
+            raise ValueError('magic 不对：%r' % raw[:4])
+        self.behavior = raw[4]
+        self.count = int.from_bytes(raw[5:13], 'big', signed=True)
+        extra_len = int.from_bytes(raw[13:21], 'big', signed=True)
+        pos = 21 + extra_len
+        if raw[pos] != 1:
+            raise ValueError('domain_set 版本号不是 1')
+        pos += 1
+        n = int.from_bytes(raw[pos:pos + 8], 'big', signed=True)
+        pos += 8
+        self.leaves = [int.from_bytes(raw[pos + 8 * k:pos + 8 * k + 8], 'big')
+                       for k in range(n)]
+        pos += 8 * n
+        n = int.from_bytes(raw[pos:pos + 8], 'big', signed=True)
+        pos += 8
+        self.bitmap = [int.from_bytes(raw[pos + 8 * k:pos + 8 * k + 8], 'big')
+                       for k in range(n)]
+        pos += 8 * n
+        n = int.from_bytes(raw[pos:pos + 8], 'big', signed=True)
+        pos += 8
+        self.labels = raw[pos:pos + n]
+        pos += n
+        if pos != len(raw):
+            raise ValueError('尾部有 %d 字节未解析' % (len(raw) - pos))
+        # rank / select 索引：ReadDomainSetBin 在 init() 里现算，这里同样现算。
+        bits = len(self.bitmap) * 64
+        self._ones = [k for k in range(bits) if self._bit(k)]
+        if not self._ones:
+            raise ValueError('labelBitmap 全 0')
+
+    def _bit(self, i):
+        if i >> 6 >= len(self.bitmap):
+            return 0
+        return (self.bitmap[i >> 6] >> (i & 63)) & 1
+
+    def _leaf(self, i):
+        return bool((self.leaves[i >> 6] >> (i & 63)) & 1) if i >> 6 < len(self.leaves) else False
+
+    def _rank(self, i):
+        import bisect
+        return bisect.bisect_left(self._ones, i)
+
+    def _select(self, i):
+        return self._ones[i] if 0 <= i < len(self._ones) else -1
+
+    def has(self, domain):
+        key = domain.lower()
+        n = len(key)
+
+        def rev(idx):
+            return key[n - 1 - idx]
+
+        stack = []
+        node_id = bm_idx = 0
+        i = 0
+        while True:
+            c = rev(i)
+            restarted = False
+            while True:
+                if self._bit(bm_idx):
+                    jumped = False
+                    while stack:                       # 回溯通配分支
+                        cur_bm, cur_i = stack.pop()
+                        next_node = cur_bm + 1 - self._rank(cur_bm + 1)   # countZeros
+                        j = cur_i
+                        while j < n and rev(j) != '.':
+                            j += 1
+                        if j == n:
+                            if self._leaf(next_node):
+                                return True
+                            continue
+                        next_bm = self._select(next_node - 1) + 1
+                        while not self._bit(next_bm):
+                            if self.labels[next_bm - next_node] == ord('.'):
+                                bm_idx, node_id, i = next_bm, next_node, j
+                                jumped = True
+                                break
+                            next_bm += 1
+                        if jumped:
+                            break
+                    if jumped:
+                        restarted = True
+                        break
+                    return False
+                label = self.labels[bm_idx - node_id]
+                if label == ord('+'):                  # '+.' 后缀通配：整段命中
+                    return True
+                if label == ord('*'):
+                    stack.append((bm_idx, i))
+                if label == ord(c):
+                    break
+                bm_idx += 1
+            if restarted:
+                continue                               # goto RESTART
+            node_id = bm_idx - node_id + 1
+            if i == n - 1:
+                if self._leaf(node_id):
+                    return True
+                if not stack:
+                    return False
+                bm_idx = self._select(node_id)
+                continue
+            bm_idx = self._select(node_id - 1) + 1
+            i += 1
+
+
+def _read_domain_yaml(path):
+    out = []
+    for line in Path(path).read_text(encoding='utf-8').splitlines():
+        m = re.match(r"^\s*-\s*'(.*)'\s*$", line)
+        if m:
+            out.append(m.group(1))
+    return out
+
+
+def seg_mihomo_domain(root, rep):
+    """第 14 段：mihomo domain 形态（yaml / mrs）与 classical 语义等价。
+
+    判据五型：
+      ① 两份产物存在且非空；
+      ② domain yaml 的条目是 clash 通配写法（'+.x' / 'x'），不是 'DOMAIN-SUFFIX,x'
+        —— 后者在 domain 行为下会被 mihomo 当非法域名静默丢弃，是这条支路唯一
+        可能的「全绿但全不匹配」死法；
+      ③ mrs 的 header 自述（behavior=Domain / count）与 yaml 一致；
+      ④ 独立查询器三向取值：全部条目命中、条目子域命中、随机伪域名不命中；
+      ⑤ 可复现：正文 == 生成器输出、表头 == 由 ads 产物派生的期望值。
+        ①—④只看内容，手写一份语义等价的文件也能过；⑤才证明「文件出自生成链」。
+        ⚠️ 表头不能从自身取（自引用会让「改表头」也全绿），这是负样本实测踩出来的。
+    """
+    rep.section('14. mihomo domain 形态（yaml / mrs）== classical 语义')
+
+    yaml_path = root / DOMAIN_YAML
+    mrs_path = root / DOMAIN_MRS
+    ok = rep.judge(yaml_path.is_file() and mrs_path.is_file()
+                   and yaml_path.stat().st_size > 0 and mrs_path.stat().st_size > 0,
+                   'domain',
+                   f'{DOMAIN_YAML} / {DOMAIN_MRS} 存在且非空')
+    if not ok:
+        rep.judge(False, 'domain', '缺 domain 形态产物 → 跑 regen.sh 重生成',
+                  'convert_ruleset.py --mihomo-domain 负责产出这两份')
+        return
+
+    classical = [r for r in parse_mihomo(root / PRODUCTS['ads']['mihomo'])
+                 if r.startswith('DOMAIN-SUFFIX,')]
+    bare_src = [r.split(',', 1)[1] for r in classical]
+    domains = _read_domain_yaml(yaml_path)
+
+    # ② 预检：不允许出现 classical 写法
+    bad_form = [d for d in domains if d.startswith('DOMAIN') or ',' in d]
+    rep.judge(not bad_form, 'domain',
+              'domain yaml 条目是 clash 通配写法（无 DOMAIN-SUFFIX 前缀）'
+              if not bad_form else
+              f'{len(bad_form)} 条 domain 条目仍带 classical 前缀（会被静默丢弃）',
+              '\n'.join('  ' + d for d in bad_form[:5]) +
+              '\ndomain 行为只认裸域名 / \'+.x\' / \'*.x\'；带前缀的条目 mihomo 只会打一条 warn 然后丢掉')
+
+    # ② 逐条等价：classical 的 DOMAIN-SUFFIX,x <-> domain 的 '+.x'
+    expect = ['+.' + d for d in bare_src]
+    rep.judge(sorted(expect) == sorted(domains), 'domain',
+              f'domain yaml 与 classical 逐条等价（{len(domains)} 条）'
+              if sorted(expect) == sorted(domains) else
+              'domain yaml 与 classical 条目不一致',
+              'classical 独有 %d 条 / domain 独有 %d 条'
+              % (len(set(expect) - set(domains)), len(set(domains) - set(expect))))
+
+    # ③ mrs header
+    try:
+        ds = MrsDomainSet(mrs_path)
+    except Exception as exc:                            # noqa: BLE001
+        rep.judge(False, 'domain', 'mrs 解析失败：%s' % exc,
+                  '解压读结构照 mihomo component/trie/domain_set_bin.go；报错即产物不可被内核读取')
+        return
+    rep.judge(ds.behavior == 0, 'domain',
+              'mrs behavior 字节 = 0（Domain）' if ds.behavior == 0 else
+              'mrs behavior 字节 = %d（应为 0）' % ds.behavior)
+    rep.judge(ds.count == len(domains), 'domain',
+              f'mrs 自述条数 == domain yaml 条数（{ds.count}）' if ds.count == len(domains) else
+              f'mrs 自述 {ds.count} 条，yaml 实际 {len(domains)} 条')
+
+    # ④ 三向取值。查询器独立于生成器 —— 生成器全错也能在这里翻红。
+    bare = [d[2:] if d.startswith('+.') else d for d in domains]
+    miss = [d for d in bare if not ds.has(d)]
+    rep.judge(not miss, 'domain',
+              f'mrs 命中全部 {len(bare)} 条（含裸域）' if not miss else
+              f'{len(miss)} 条在 mrs 里查不到',
+              '\n'.join('  ' + d for d in miss[:5]))
+
+    sub_miss = [d for d in bare[:400] if not ds.has('sub-check.' + d)]
+    rep.judge(not sub_miss, 'domain',
+              'mrs 命中条目的子域（\'+.\' 后缀语义成立）' if not sub_miss else
+              f'{len(sub_miss)} 条的子域未被命中（\'+.\' 语义丢了）',
+              '\n'.join('  sub-check.' + d for d in sub_miss[:5]))
+
+    probes = ['no-such-ad-domain.invalid', 'a.example', 'com',
+              'sub-check.invalid', 'xn--not-in-list.example']
+    probes += ['probe-%d.ads-rfu.test' % k for k in range(300)]
+    # 域段边界：条目 x.com 不该命中 xx.com
+    probes += ['x' + bare[k] for k in range(0, 200)]
+    false_hit = [p for p in probes if ds.has(p)]
+    rep.judge(not false_hit, 'domain',
+              f'mrs 对 {len(probes)} 个集外域名全部不命中' if not false_hit else
+              f'{len(false_hit)} 个集外域名被误命中',
+              '\n'.join('  ' + p for p in false_hit[:5]))
+
+    # ⑤ 可复现：正文 == 生成器输出，表头 == 从 ads 产物派生的期望值。
+    # ⚠️ 表头不能从**自身**取 —— 自引用的话，改表头也会被当成新期望、照样全绿
+    #   （负样本实测踩过：改 `# mode:` 里的一个空格后前四型与我原版⑤型全绿）。
+    #   source / entries / extra 一律取自同一条命令生成的 mihomo-ads.yaml。
+    # 本型必须调生成器：它的目的就是「证明文件出自生成链」，与上面独立解析的语义型不冲突。
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        'convert_ruleset', root / 'skill' / 'scripts' / 'convert_ruleset.py')
+    gen = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gen)
+    entries = gen.mihomo_domain_entries(classical)
+
+    ref_header = (root / PRODUCTS['ads']['mihomo']).read_text(encoding='utf-8')
+
+    def _hdr(key):
+        m = re.search(r'^# %s: (.*)$' % key, ref_header, re.M)
+        return m.group(1) if m else None
+
+    src, extra, extra_white = _hdr('source'), _hdr('extra'), _hdr('extra-white')
+    ok_hdr = rep.judge(bool(src), 'domain',
+                       'ads 产物表头含 # source（可派生期望表头）' if src else
+                       'ads 产物表头缺 # source，无法派生期望表头',
+                       '表头派生源是 mihomo-ads.yaml 的同名字段')
+    if ok_hdr:
+        expect_header = ('# auto-converted by adblock-ruleset-port\n'
+                         '# source: %s\n# mode: suffix\n# entries: %d\n' % (src, len(entries)))
+        if extra:
+            expect_header += '# extra: %s\n' % extra
+        if extra_white:
+            expect_header += '# extra-white: %s\n' % extra_white
+        expect_yaml = expect_header + gen.mihomo_domain_yaml('', entries)
+        cur_yaml = yaml_path.read_text(encoding='utf-8')
+        rep.judge(cur_yaml == expect_yaml, 'domain',
+                  'domain yaml == 生成链输出（含表头，逐字节）' if cur_yaml == expect_yaml else
+                  'domain yaml 与生成链输出不一致（表头或正文被手改 / 改了源头没重跑）',
+                  '修法：bash skill/scripts/regen.sh')
+
+    import compression.zstd as _zstd
+    cur_raw = _zstd.decompress(mrs_path.read_bytes())
+    expect_raw = _zstd.decompress(gen.mihomo_mrs(entries))
+    rep.judge(cur_raw == expect_raw, 'domain',
+              'mrs 解压后 == 生成链输出（压缩器版本无关）' if cur_raw == expect_raw else
+              'mrs 解压后与生成链输出不一致',
+              '修法：bash skill/scripts/regen.sh')
+
+
 def run(root):
     rep = Report()
     rep.section('0. 前置检查')
@@ -1425,6 +1705,7 @@ def run(root):
     seg_table_emoji_width(root, rep)
     seg_overlap(root, rep)
     seg_section_refs(root, rep)
+    seg_mihomo_domain(root, rep)
 
     print(rep.render())
     print()

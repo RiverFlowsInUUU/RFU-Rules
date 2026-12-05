@@ -386,7 +386,7 @@ def _(w):
 
 @case('段数声明与实际段数不符（第 13 段②型）', '段数声明与实际不符')
 def _(w):
-    """把 SKILL 里「16 段，与 CI 同源」改成不对的数。
+    """把 SKILL 里「17 段，与 CI 同源」改成不对的数。
 
     守第 13 段的②型（裸「N 段」段数声明）：①型只管「第 N 段」引用，
     而「段数 12 实为 13」「OVERLAP 写共 14」两次事故都是②型 —— 且其中
@@ -395,11 +395,52 @@ def _(w):
     """
     p = w / 'skill' / 'SKILL.md'
     t = p.read_text(encoding='utf-8')
-    old = 'verify_products.py      # 16 段，与 CI 同源'
+    old = 'verify_products.py      # 17 段，与 CI 同源'
     assert old in t, '负样本失效：SKILL 的段数命令行版式变了'
-    # 载荷用 %d 拼接：源文件不得出现错误段号的裸字面量（会被第 13 段②型扫出）
-    p.write_text(t.replace(old, 'verify_products.py      # %d 段，与 CI 同源' % 17, 1),
+    # 载荷用 %d 拼接：源文件不得出现错误段号的裸字面量（会被第 13 段②型扫出）。
+    # 改成 18 而不是「上一个段数」—— 后者在新增段后可能恰好又变成对的。
+    p.write_text(t.replace(old, 'verify_products.py      # %d 段，与 CI 同源' % 18, 1),
                  encoding='utf-8')
+
+
+@case('domain 产物前缀未剥（第 14 段②型）', '仍带 classical 前缀')
+def _(w):
+    """把 mihomo-ads-domain.yaml 的 '+.x' 写回 classical 的 'DOMAIN-SUFFIX,x'。
+
+    守第 14 段最容易犯也最贵的错：domain 行为的 payload 若带规则类型前缀，mihomo 会
+    把它当非法域名**静默丢弃** —— 文件能提交、能加载、日志只有一行 warn，
+    而所有条目一条都不匹配。这是「全绿但全不匹配」的死法。
+    """
+    p = w / 'mihomo-ads-domain.yaml'
+    out = []
+    for line in p.read_text(encoding='utf-8').splitlines():
+        m = re.match(r"^(\s*-\s*)'\+\.(.*)'$", line)
+        out.append("%s'DOMAIN-SUFFIX,%s'" % (m.group(1), m.group(2)) if m else line)
+    p.write_text('\n'.join(out) + '\n', encoding='utf-8')
+
+
+@case('domain 产物表头被手改（第 14 段⑤型）', 'domain yaml 与生成链输出不一致')
+def _(w):
+    """只改 domain yaml 表头注释里的一个空格，payload 一字不动。
+
+    守第 14 段的**可复现判据**：前四型（前缀形态 / 逐条等价 / header 自述 / 三向查询）
+    全部只看内容，手写一份语义等价的文件也能过；这一型要求「文件 == 生成器输出」。
+    表头下刀正是为了把两者的差别单独暴露出来 —— 语义没变，只有出处变了。
+    """
+    p = w / 'mihomo-ads-domain.yaml'
+    t = p.read_text(encoding='utf-8')
+    assert '# mode: suffix' in t, '负样本失效：domain yaml 表头版式变了'
+    p.write_text(t.replace('# mode: suffix', '# mode:  suffix', 1), encoding='utf-8')
+
+
+@case('mrs 产物内容被替换（第 14 段③型）', 'mrs 解析失败')
+def _(w):
+    """把 mrs 换成一段非 zstd 字节。
+
+    守第 14 段对 mrs 的独立解析：`clash -t` 对坏 mrs **不报错**（实测对空文件、
+    截断文件都打 test is successful），所以这段判据不能把内核校验当成兜底。
+    """
+    (w / 'mihomo-ads-domain.mrs').write_bytes(b'not-a-zstd-frame')
 
 
 @case('段数声明逃逸：未登记的新文件写假段数（第 13 段③型）', '未登记 DECL_FILES')

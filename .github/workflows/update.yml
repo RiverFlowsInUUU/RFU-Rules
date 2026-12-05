@@ -39,7 +39,9 @@ jobs:
 
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          # 3.14+ 才有标准库 compression.zstd（PEP 784）—— regen 的 mrs 产物要用。
+          # 老版本会退到第三方 zstandard，产物解压后等价。
+          python-version: "3.14"
 
       - name: ① 拉取上游最新（jinx 保持 3.2.3 钉死）
         run: python skill/scripts/freeze_upstream.py
@@ -47,8 +49,8 @@ jobs:
       - name: ①b 拉取 RFU-AI 的 10 份上游快照（任一失败即整体不落盘）
         run: python skill/scripts/freeze_ai.py
 
-      - name: ② 重跑八份产物 + 三层闸门
-        # regen 自带：快照校验 → direct → ads → AI → 八份产物 → 三层闸门。
+      - name: ② 重跑全部产物 + 三层闸门
+        # regen 自带：快照校验 → direct → ads → AI → 产物 → 三层闸门。
         # 任何一步判负都会让本步失败，后面的提交不会执行。
         run: bash skill/scripts/regen.sh
 

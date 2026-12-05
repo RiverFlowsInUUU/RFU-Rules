@@ -4,6 +4,44 @@
 
 ---
 
+## 2026-12-05（五）· mihomo 增加 `domain` 形态（yaml + mrs）
+
+> 决策由来：`mihomo-ads.yaml` 是 `behavior: classical`，匹配时**逐条线性遍历** 8638 条；
+> 而本集受构建规矩 3「只输出 `DOMAIN-SUFFIX`」约束、条目形态单一 —— 正好能用
+> `behavior: domain`（加载时建前缀树、查询按标签下沉）。同一名单、同一命中，
+> 换掉的只是每连接的成本：最坏 8638 次比较 → 几次查表。
+
+**新增产物**
+
+- `mihomo-ads-domain.yaml`（241,877 B）：`behavior: domain`，可读，无版本要求。
+- `mihomo-ads-domain.mrs`（82,956 B，约为 classical 那份的 1/4）：MRSv1 二进制，需 mihomo v1.18.7+。
+- 两条都由 `convert_ruleset.py --mihomo-domain` 产出，`regen.sh` 的 ads 线固定开启。
+- **老地址不动**：`mihomo-ads.yaml` 仍是默认，classical 行为照旧。`direct` 不提供该形态
+  （50 条精确放行，换算法无收益，且它是「更具体的先命中」这条顺序保护的承载者）。
+
+**实现要点（三个坑）**
+
+- `DOMAIN-SUFFIX,x` 必须渲染成 `+.x`。写成裸 `x` 是精确匹配、子域全漏；留着整串
+  `DOMAIN-SUFFIX,x` 会被 mihomo 当非法域名**静默丢弃**（只打一条 warn）——这是本支路
+  唯一「全绿但全不匹配」的死法。
+- mrs 编码器是**纯标准库复刻**（`compression.zstd` / PEP 784，老版本退第三方 `zstandard`），
+  不调 `mihomo convert-ruleset`，以维持「构建不联网、不依赖外部二进制」。字节布局照
+  `rules/provider/mrs_converter.go` + `component/trie/domain_set_bin.go`；实测 8638 条
+  解压后与官方 CLI 输出**逐字节相同**（105,140 B，两次独立生成）。
+- **`clash -t` 对 mrs 不可信**：截断、甚至空文件都能打出 `test is successful`
+  （provider 惰性加载、6 ms 就 complete）。所以新判据自己解压、解析、三向查询，
+  不把内核校验当兜底。
+
+**验收**
+
+- ✅ `verify_products.py`：**90 passed / 0 failed**（17 段，新增第 14 段）
+- ✅ `selftest_negative.py`：**25 抓到 / 0 漏报**（新增「domain 前缀未剥」「mrs 内容被替换」）
+- ✅ 第 14 段刻意不复用生成器：mrs 解析器与查询器照 mihomo 源码重写，否则两边同错也是绿
+- ✅ 顺带修 `verify_ai.py`：Windows 下 `text=True` 走 locale（GBK），子进程输出含 `0x85`
+  时 `stdout` 变 `None` → 两处 `subprocess.run` 显式钉 `utf-8`
+
+---
+
 ## 2026-11-07（六）· custom-ads 并入 hagezi 国产 ROM 遥测切片（8184 → 8547）
 
 > 决策由来：先评估「hagezi/dns-blocklists 是否该整体作为上游」，实测否决；
