@@ -2,7 +2,7 @@
 # ⚠️ 由 skill/scripts/to_mihomo_ai.py 从 surge-ai.list 生成，请勿手工编辑。
 #    真源链：ai_sources/（10 份上游快照）→ build_ai.py → surge-ai.list → 本文件。
 #
-# 条数：328
+# 条数：333
 # 格式：mihomo rule-provider（format: yaml / behavior: classical）
 #
 # ⚠️ 含 DOMAIN-KEYWORD 与 URL-REGEX，必须用 classical；domain 行为下它们永不命中。
@@ -92,7 +92,6 @@ payload:
   - 'DOMAIN-SUFFIX,us-discoveryengine.mtls.googleapis.com'
   - 'DOMAIN-SUFFIX,webchannel-alkalimakersuite-pa.clients6.google.com'
   - 'URL-REGEX,https://www\.google\.com/.*continue=https://gemini\.google\.com.+'
-  - 'DOMAIN,cdn.openaimerge.com'
   - 'DOMAIN-KEYWORD,openai'
   - 'DOMAIN-KEYWORD,openaicom-api'
   - 'DOMAIN-SUFFIX,ai.com'
@@ -112,6 +111,7 @@ payload:
   - 'DOMAIN-SUFFIX,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net'
   - 'DOMAIN-SUFFIX,openaicom.imgix.net'
   - 'DOMAIN-SUFFIX,openaicomproductionae4b.blob.core.windows.net'
+  - 'DOMAIN-SUFFIX,openaimerge.com'
   - 'DOMAIN-SUFFIX,production-openaicom-storage.azureedge.net'
   - 'DOMAIN-SUFFIX,sora.com'
   - 'DOMAIN-KEYWORD,anthropic'
@@ -241,7 +241,9 @@ payload:
   - 'DOMAIN-KEYWORD,generativelanguage'
   - 'DOMAIN-SUFFIX,agentclientprotocol.com'
   - 'DOMAIN-SUFFIX,ai.azure.com'
+  - 'DOMAIN-SUFFIX,ai.meta.com'
   - 'DOMAIN-SUFFIX,ai.studio'
+  - 'DOMAIN-SUFFIX,aidemos.meta.com'
   - 'DOMAIN-SUFFIX,algolia.net'
   - 'DOMAIN-SUFFIX,ant.dev'
   - 'DOMAIN-SUFFIX,antspace.dev'
@@ -308,6 +310,7 @@ payload:
   - 'DOMAIN-SUFFIX,nousresearch.com'
   - 'DOMAIN-SUFFIX,novelai.net'
   - 'DOMAIN-SUFFIX,o1158394.ingest.us.sentry.io'
+  - 'DOMAIN-SUFFIX,o207216.ingest.us.sentry.io'
   - 'DOMAIN-SUFFIX,o33249.ingest.sentry.io'
   - 'DOMAIN-SUFFIX,o33249.ingest.us.sentry.io'
   - 'DOMAIN-SUFFIX,observeit.net'
@@ -321,6 +324,7 @@ payload:
   - 'DOMAIN-SUFFIX,ppl-ai-file-upload.s3.amazonaws.com'
   - 'DOMAIN-SUFFIX,pplx.ai'
   - 'DOMAIN-SUFFIX,qoder.com'
+  - 'DOMAIN-SUFFIX,searchgpt.com'
   - 'DOMAIN-SUFFIX,sider.ai'
   - 'DOMAIN-SUFFIX,spicywriter.com'
   - 'DOMAIN-SUFFIX,syntx.ai'
@@ -332,6 +336,7 @@ payload:
   - 'DOMAIN-SUFFIX,turn.livekit.cloud'
   - 'DOMAIN-SUFFIX,typesafe.ai'
   - 'DOMAIN-SUFFIX,udify.app'
+  - 'DOMAIN-SUFFIX,vibes.ai'
   - 'DOMAIN-SUFFIX,windsurf.build'
   - 'DOMAIN-SUFFIX,windsurf.com'
   - 'DOMAIN-SUFFIX,youmind.ai'

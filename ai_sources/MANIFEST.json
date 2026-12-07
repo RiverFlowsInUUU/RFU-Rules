@@ -1,15 +1,15 @@
 {
-  "frozen_at": "2026-11-30T00:56:07+00:00",
+  "frozen_at": "2026-12-07T00:45:28+00:00",
   "policy": "AI 清单的 10 份上游快照；由 update.yml 每周刷新，build_ai.py 只读本目录离线归并。人工裁定（googleapis 收窄 / -pa 关键字 / 黑名单主机）在 build_ai.py 常量里，刷新上游不会冲掉它们。要手改数据请改 build_ai.py 后重跑 regen.sh。",
   "sources": [
     {
       "path": "repcz-ai.list",
       "url": "https://raw.githubusercontent.com/Repcz/Tool/X/Surge/Rules/AI.list",
       "note": "Repcz/Tool · 主参考集（滚动）",
-      "sha256": "ac30b1bda417f5d1bdd9ad369522fe00d7c0e6025adc5a39d4595ed40312ccf4",
-      "bytes": 1848,
-      "lines": 63,
-      "fetched_at": "2026-11-30T00:56:07+00:00"
+      "sha256": "5ced63f4dec87e2f0bf2f3f89dedd2c619641e292d0b85e41e13b8dc0754f025",
+      "bytes": 1874,
+      "lines": 64,
+      "fetched_at": "2026-12-07T00:45:28+00:00"
     },
     {
       "path": "my-ai.list",
@@ -78,10 +78,10 @@
       "path": "meta-ai.list",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list",
       "note": "MetaCubeX geosite category-ai-!cn · 最大覆盖源",
-      "sha256": "5bd1d4d16dc299e37c30c19adcbd7543028c750cfd79d87b3a6650bc454cdd1b",
-      "bytes": 4261,
-      "lines": 219,
-      "fetched_at": "2026-11-30T00:56:07+00:00"
+      "sha256": "fd68442f57dc031fb95a99fcaa988dd00b64790ee2cfb6fe91cef5102d183a10",
+      "bytes": 4404,
+      "lines": 227,
+      "fetched_at": "2026-12-07T00:45:28+00:00"
     },
     {
       "path": "dler-ai.list",

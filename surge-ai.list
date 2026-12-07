@@ -2,7 +2,7 @@
 # 生成: 由 skill/scripts/build_ai.py 从 ai_sources/ 的 10 份上游快照归并重建
 #   上游快照随 update.yml 周更刷新；归并器的人工裁定随每次重建恒定生效。
 # 生成脚本: skill/scripts/build_ai.py（源目录: ai_sources/）
-# 合计: 328 条规则 —— 本行为条数唯一真源（自动统计，勿手抄到别处）
+# 合计: 333 条规则 —— 本行为条数唯一真源（自动统计，勿手抄到别处）
 #
 # ============ 上游来源详细信息 ============
 #
@@ -163,7 +163,6 @@ DOMAIN-SUFFIX,webchannel-alkalimakersuite-pa.clients6.google.com
 URL-REGEX,https://www\.google\.com/.*continue=https://gemini\.google\.com.+
 
 # ==== 02 OpenAI/ChatGPT 系 ====
-DOMAIN,cdn.openaimerge.com
 DOMAIN-KEYWORD,openai
 DOMAIN-KEYWORD,openaicom-api
 DOMAIN-SUFFIX,ai.com
@@ -183,6 +182,7 @@ DOMAIN-SUFFIX,openaiassets.blob.core.windows.net
 DOMAIN-SUFFIX,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
 DOMAIN-SUFFIX,openaicom.imgix.net
 DOMAIN-SUFFIX,openaicomproductionae4b.blob.core.windows.net
+DOMAIN-SUFFIX,openaimerge.com
 DOMAIN-SUFFIX,production-openaicom-storage.azureedge.net
 DOMAIN-SUFFIX,sora.com
 
@@ -326,7 +326,9 @@ DOMAIN-KEYWORD,developerprofiles
 DOMAIN-KEYWORD,generativelanguage
 DOMAIN-SUFFIX,agentclientprotocol.com
 DOMAIN-SUFFIX,ai.azure.com
+DOMAIN-SUFFIX,ai.meta.com
 DOMAIN-SUFFIX,ai.studio
+DOMAIN-SUFFIX,aidemos.meta.com
 DOMAIN-SUFFIX,algolia.net
 DOMAIN-SUFFIX,ant.dev
 DOMAIN-SUFFIX,antspace.dev
@@ -393,6 +395,7 @@ DOMAIN-SUFFIX,notegpt.io
 DOMAIN-SUFFIX,nousresearch.com
 DOMAIN-SUFFIX,novelai.net
 DOMAIN-SUFFIX,o1158394.ingest.us.sentry.io
+DOMAIN-SUFFIX,o207216.ingest.us.sentry.io
 DOMAIN-SUFFIX,o33249.ingest.sentry.io
 DOMAIN-SUFFIX,o33249.ingest.us.sentry.io
 DOMAIN-SUFFIX,observeit.net
@@ -406,6 +409,7 @@ DOMAIN-SUFFIX,poecdn.net
 DOMAIN-SUFFIX,ppl-ai-file-upload.s3.amazonaws.com
 DOMAIN-SUFFIX,pplx.ai
 DOMAIN-SUFFIX,qoder.com
+DOMAIN-SUFFIX,searchgpt.com
 DOMAIN-SUFFIX,sider.ai
 DOMAIN-SUFFIX,spicywriter.com
 DOMAIN-SUFFIX,syntx.ai
@@ -417,6 +421,7 @@ DOMAIN-SUFFIX,tripo3d.ai
 DOMAIN-SUFFIX,turn.livekit.cloud
 DOMAIN-SUFFIX,typesafe.ai
 DOMAIN-SUFFIX,udify.app
+DOMAIN-SUFFIX,vibes.ai
 DOMAIN-SUFFIX,windsurf.build
 DOMAIN-SUFFIX,windsurf.com
 DOMAIN-SUFFIX,youmind.ai
