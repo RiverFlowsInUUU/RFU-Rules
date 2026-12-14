@@ -1,5 +1,5 @@
 {
-  "frozen_at": "2026-12-07T00:45:28+00:00",
+  "frozen_at": "2026-12-14T08:21:01+00:00",
   "policy": "上游快照落盘，构建只读 upstream/，不联网。jinx 钉死 3.2.3，其余源每周由定时工作流刷新。要更新跑 skill/scripts/freeze_upstream.py。",
   "hash_basis": "bytes 与 sha256 均按换行归一化（LF）后的文本计算，与仓库内 .gitattributes 的 eol=lf 一致。",
   "jinx_commit": "c85751d",
@@ -53,27 +53,27 @@
       "group": "217heidai",
       "path": "217heidai/adblocksurgelite.list",
       "url": "https://github.com/217heidai/adblockfilters/releases/download/rule/adblocksurgelite.list",
-      "sha256": "8b4a2ce799a316f2346cd118268b723a3b390d51e3b03b55a1bc6c6a56b8fd0d",
-      "bytes": 133914,
-      "lines": 6338,
+      "sha256": "5eb01cea0bc9468139fa1e5e3c6bcd4cfb2ef3e4810e80782648fe758c7c09a4",
+      "bytes": 129567,
+      "lines": 6185,
       "note": "16 源聚合后 ∩ china.txt 的 lite 档（DOMAIN-SET 格式）"
     },
     {
       "group": "217heidai",
       "path": "217heidai/china.txt",
       "url": "https://github.com/217heidai/adblockfilters/releases/download/domain/china.txt",
-      "sha256": "bad8e40663d54d25539a2af80f2d97712aaddb503ecd7fcdc356d3991be23349",
-      "bytes": 180366,
-      "lines": 9941,
+      "sha256": "a14f8aff3e810ba6073ac8a1d2d41e68f3db0d8d3ce8058aa2ae8a41cc4171ab",
+      "bytes": 176362,
+      "lines": 9800,
       "note": "中国域名清单（判定「中国生态」的基准）"
     },
     {
       "group": "cn",
       "path": "cn/AdGuard_Chinese_filter.txt",
       "url": "https://github.com/217heidai/adblockfilters/releases/download/source/AdGuard_Chinese_filter.txt",
-      "sha256": "1b96d3aed7dbfbe660f3192fead2634c18474dcf5882c2f12be783dba2142729",
-      "bytes": 736878,
-      "lines": 21178,
+      "sha256": "3d6518bb1338d8f07b8637d1f1d0d6ebb93ceceb33ffdfcda2845cc72e63f749",
+      "bytes": 738374,
+      "lines": 21248,
       "note": "AdGuard 官方中文过滤器"
     },
     {
@@ -98,9 +98,9 @@
       "group": "cn",
       "path": "cn/CJX_Annoyance_List.txt",
       "url": "https://github.com/217heidai/adblockfilters/releases/download/source/CJX.s_Annoyance_List.txt",
-      "sha256": "1856286ac2a95dbc340a80f8e27ac0612be4da6e44018ddc09aef34e8bb91880",
-      "bytes": 56260,
-      "lines": 1829,
+      "sha256": "cc94724ce1c53172e1e492ddd032ea13541354746184ac6189986f08f3782bfc",
+      "bytes": 56286,
+      "lines": 1830,
       "note": "CJX 中文骚扰+广告"
     },
     {

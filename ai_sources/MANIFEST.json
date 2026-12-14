@@ -1,5 +1,5 @@
 {
-  "frozen_at": "2026-12-07T00:45:28+00:00",
+  "frozen_at": "2026-12-14T08:21:01+00:00",
   "policy": "AI 清单的 10 份上游快照；由 update.yml 每周刷新，build_ai.py 只读本目录离线归并。人工裁定（googleapis 收窄 / -pa 关键字 / 黑名单主机）在 build_ai.py 常量里，刷新上游不会冲掉它们。要手改数据请改 build_ai.py 后重跑 regen.sh。",
   "sources": [
     {
@@ -78,10 +78,10 @@
       "path": "meta-ai.list",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list",
       "note": "MetaCubeX geosite category-ai-!cn · 最大覆盖源",
-      "sha256": "fd68442f57dc031fb95a99fcaa988dd00b64790ee2cfb6fe91cef5102d183a10",
-      "bytes": 4404,
-      "lines": 227,
-      "fetched_at": "2026-12-07T00:45:28+00:00"
+      "sha256": "fccaf4b78f9fcd6f15e7150c81a5b5ca87214169f0131ab15b3abb0f6a3e7eec",
+      "bytes": 4673,
+      "lines": 237,
+      "fetched_at": "2026-12-14T08:21:01+00:00"
     },
     {
       "path": "dler-ai.list",

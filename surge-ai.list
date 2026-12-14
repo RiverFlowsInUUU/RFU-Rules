@@ -2,7 +2,7 @@
 # 生成: 由 skill/scripts/build_ai.py 从 ai_sources/ 的 10 份上游快照归并重建
 #   上游快照随 update.yml 周更刷新；归并器的人工裁定随每次重建恒定生效。
 # 生成脚本: skill/scripts/build_ai.py（源目录: ai_sources/）
-# 合计: 333 条规则 —— 本行为条数唯一真源（自动统计，勿手抄到别处）
+# 合计: 342 条规则 —— 本行为条数唯一真源（自动统计，勿手抄到别处）
 #
 # ============ 上游来源详细信息 ============
 #
@@ -88,6 +88,8 @@ DOMAIN,oauthaccountmanager.googleapis.com
 DOMAIN,play.googleapis.com
 DOMAIN-KEYWORD,-pa.googleapis.com
 DOMAIN-SUFFIX,ai.google.dev
+DOMAIN-SUFFIX,aicode.clients.google.com
+DOMAIN-SUFFIX,aicode.clients6.google.com
 DOMAIN-SUFFIX,aicode.googleapis.com
 DOMAIN-SUFFIX,aida.googleapis.com
 DOMAIN-SUFFIX,aiplatform.eu.rep.googleapis.com
@@ -96,13 +98,16 @@ DOMAIN-SUFFIX,aiplatform.mtls.googleapis.com
 DOMAIN-SUFFIX,aiplatform.us.rep.googleapis.com
 DOMAIN-SUFFIX,aisandbox-pa.googleapis.com
 DOMAIN-SUFFIX,aistudio.google.com
+DOMAIN-SUFFIX,alkalicore-pa.clients.google.com
 DOMAIN-SUFFIX,alkalicore-pa.clients6.google.com
+DOMAIN-SUFFIX,alkalimakersuite-pa.clients.google.com
 DOMAIN-SUFFIX,alkalimakersuite-pa.clients6.google.com
 DOMAIN-SUFFIX,antigravity-pa.googleapis.com
 DOMAIN-SUFFIX,antigravity-unleash.goog
 DOMAIN-SUFFIX,antigravity.google
 DOMAIN-SUFFIX,antigravity.google.com
 DOMAIN-SUFFIX,antigravity.googleapis.com
+DOMAIN-SUFFIX,antigravity.static.usercontent.goog
 DOMAIN-SUFFIX,apis.google.com
 DOMAIN-SUFFIX,appsgenaiserver-pa.clients.google.com
 DOMAIN-SUFFIX,appsgenaiserver-pa.clients6.google.com
@@ -159,6 +164,7 @@ DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com
 DOMAIN-SUFFIX,stitch.withgoogle.com
 DOMAIN-SUFFIX,us-discoveryengine.googleapis.com
 DOMAIN-SUFFIX,us-discoveryengine.mtls.googleapis.com
+DOMAIN-SUFFIX,webchannel-alkalimakersuite-pa.clients.google.com
 DOMAIN-SUFFIX,webchannel-alkalimakersuite-pa.clients6.google.com
 URL-REGEX,https://www\.google\.com/.*continue=https://gemini\.google\.com.+
 
@@ -409,6 +415,9 @@ DOMAIN-SUFFIX,poecdn.net
 DOMAIN-SUFFIX,ppl-ai-file-upload.s3.amazonaws.com
 DOMAIN-SUFFIX,pplx.ai
 DOMAIN-SUFFIX,qoder.com
+DOMAIN-SUFFIX,qwen.ai
+DOMAIN-SUFFIX,qwen.com
+DOMAIN-SUFFIX,qwenlm.ai
 DOMAIN-SUFFIX,searchgpt.com
 DOMAIN-SUFFIX,sider.ai
 DOMAIN-SUFFIX,spicywriter.com

@@ -2,7 +2,7 @@
 # ⚠️ 由 skill/scripts/to_mihomo_ai.py 从 surge-ai.list 生成，请勿手工编辑。
 #    真源链：ai_sources/（10 份上游快照）→ build_ai.py → surge-ai.list → 本文件。
 #
-# 条数：333
+# 条数：342
 # 格式：mihomo rule-provider（format: yaml / behavior: classical）
 #
 # ⚠️ 含 DOMAIN-KEYWORD 与 URL-REGEX，必须用 classical；domain 行为下它们永不命中。
@@ -19,6 +19,8 @@ payload:
   - 'DOMAIN,play.googleapis.com'
   - 'DOMAIN-KEYWORD,-pa.googleapis.com'
   - 'DOMAIN-SUFFIX,ai.google.dev'
+  - 'DOMAIN-SUFFIX,aicode.clients.google.com'
+  - 'DOMAIN-SUFFIX,aicode.clients6.google.com'
   - 'DOMAIN-SUFFIX,aicode.googleapis.com'
   - 'DOMAIN-SUFFIX,aida.googleapis.com'
   - 'DOMAIN-SUFFIX,aiplatform.eu.rep.googleapis.com'
@@ -27,13 +29,16 @@ payload:
   - 'DOMAIN-SUFFIX,aiplatform.us.rep.googleapis.com'
   - 'DOMAIN-SUFFIX,aisandbox-pa.googleapis.com'
   - 'DOMAIN-SUFFIX,aistudio.google.com'
+  - 'DOMAIN-SUFFIX,alkalicore-pa.clients.google.com'
   - 'DOMAIN-SUFFIX,alkalicore-pa.clients6.google.com'
+  - 'DOMAIN-SUFFIX,alkalimakersuite-pa.clients.google.com'
   - 'DOMAIN-SUFFIX,alkalimakersuite-pa.clients6.google.com'
   - 'DOMAIN-SUFFIX,antigravity-pa.googleapis.com'
   - 'DOMAIN-SUFFIX,antigravity-unleash.goog'
   - 'DOMAIN-SUFFIX,antigravity.google'
   - 'DOMAIN-SUFFIX,antigravity.google.com'
   - 'DOMAIN-SUFFIX,antigravity.googleapis.com'
+  - 'DOMAIN-SUFFIX,antigravity.static.usercontent.goog'
   - 'DOMAIN-SUFFIX,apis.google.com'
   - 'DOMAIN-SUFFIX,appsgenaiserver-pa.clients.google.com'
   - 'DOMAIN-SUFFIX,appsgenaiserver-pa.clients6.google.com'
@@ -90,6 +95,7 @@ payload:
   - 'DOMAIN-SUFFIX,stitch.withgoogle.com'
   - 'DOMAIN-SUFFIX,us-discoveryengine.googleapis.com'
   - 'DOMAIN-SUFFIX,us-discoveryengine.mtls.googleapis.com'
+  - 'DOMAIN-SUFFIX,webchannel-alkalimakersuite-pa.clients.google.com'
   - 'DOMAIN-SUFFIX,webchannel-alkalimakersuite-pa.clients6.google.com'
   - 'URL-REGEX,https://www\.google\.com/.*continue=https://gemini\.google\.com.+'
   - 'DOMAIN-KEYWORD,openai'
@@ -324,6 +330,9 @@ payload:
   - 'DOMAIN-SUFFIX,ppl-ai-file-upload.s3.amazonaws.com'
   - 'DOMAIN-SUFFIX,pplx.ai'
   - 'DOMAIN-SUFFIX,qoder.com'
+  - 'DOMAIN-SUFFIX,qwen.ai'
+  - 'DOMAIN-SUFFIX,qwen.com'
+  - 'DOMAIN-SUFFIX,qwenlm.ai'
   - 'DOMAIN-SUFFIX,searchgpt.com'
   - 'DOMAIN-SUFFIX,sider.ai'
   - 'DOMAIN-SUFFIX,spicywriter.com'
